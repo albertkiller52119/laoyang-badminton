@@ -446,7 +446,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     coachHours:2, coachRate:1000, venueHours:3, venueRate:300, venueRate2:500, bigMin:5,
     venuePayer:"", treasurer:"mmwrwo34l", keeper:"m04", payInfo:"", manager:"m01", trNick:"建民", keeperNick:"吉哥", vpNick:"芳玉", bookerNick:"芳玉", coachNick:"楊教練" };   // 誰先付場地費、誰負責收錢、收款方式說明、誰負責維護管理
   const NUMS = ["coachHours","coachRate","venueHours","venueRate","venueRate2","bigMin"];
-  // 2026/11 開會決定不租季，改成每月統計人數再訂場地（季租程式保留，沒有季就不作用）
+  // 2026/11 開會決定不租季，改成每月統計人數再訂場地(季租程式保留，沒有季就不作用)
   let SEASON_FROM = "9999-12-31";
   const DEF_SEASONS = [];
   let SEASONS = [];
@@ -457,21 +457,21 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   setSeasons(DEF_SEASONS);
   const liveDates = x => x.dates.filter(d => !offReason(d));
   const seasonOf = d => SEASONS.find(x => d >= x.from && d <= x.to) || null;
-  // 季內、但沒租到場地的週六（開季租之前的日期不算）
+  // 季內、但沒租到場地的週六(開季租之前的日期不算)
   // 往前／往後跳一週，遇到季內沒租場地的週六再多跳一週
   const stepWeek = (d, n) => { let x = shiftDate(d, 7 * n); for(let g = 0; seasonOff(x) && g < 20; g++) x = shiftDate(x, 7 * n); return x; };
-  // 季租以外、個別指定的日期：取消的週六（含原因），和固定開幾面場地的週六
+  // 季租以外、個別指定的日期：取消的週六(含原因)，和固定開幾面場地的週六
   const FIRST_DAY = "2026-12-12";   // 團課第一堂，之前的日期都不算
   // 停課日、指定開幾面、場地費預付到哪天：管理員在「隊友」頁的「特別日期」改，存在 settings/special
-  // bookedTo：芳玉已經向館方訂好場地到哪天（每月 15 日統計後再往下訂）
+  // bookedTo：芳玉已經向館方訂好場地到哪天(每月 15 日統計後再往下訂)
   const DEF_SPECIAL = { off: { "2026-12-05": "沒借到場地" }, courts: {}, prepaidTo: "", bookedTo: "2027-01-31" };
   let OFF_DATES = {}, COURT_FIX = {}, VENUE_PREPAID_TO = "", BOOKED_TO = "";
   function setSpecial(x){ x = x || DEF_SPECIAL; OFF_DATES = { ...(x.off || {}) }; COURT_FIX = { ...(x.courts || {}) }; VENUE_PREPAID_TO = x.prepaidTo || ""; BOOKED_TO = x.bookedTo ?? DEF_SPECIAL.bookedTo; }
-  // 請假截止：上課那個月的前一個月 15 日（例：1/9 的課，12/15 前要說）
+  // 請假截止：上課那個月的前一個月 15 日(例：1/9 的課，12/15 前要說)
   const leaveDeadline = d => { const [y, m] = d.split("-").map(Number); return m === 1 ? `${y - 1}-12-15` : `${y}-${pad(m - 1)}-15`; };
   const monthEnd = (y, m) => fmtDate(new Date(y, m, 0));
   setSpecial(DEF_SPECIAL);
-  // ---------- 請假紀錄試算表：請假、停課、教練請假都以試算表為準（自動同步，有變動會提醒） ----------
+  // ---------- 請假紀錄試算表：請假、停課、教練請假都以試算表為準(自動同步，有變動會提醒) ----------
   const SHEET_ID = "1o25HNU0IXbPkbgb9Zk37M_DjVjSo9zOCqqp34Ke1U_Y", SHEET_GID = "361843830";
   const SHEET_CSV = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}`;
   const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?gid=${SHEET_GID}`;
@@ -488,10 +488,10 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(v || row.length){ row.push(v); rows.push(row); }
     return rows;
   }
-  // 格子裡的付款日期（12/10、2026/12/10、12月10日），回傳 "YYYY-MM-DD" 或 "MM-DD"；沒有就回傳 ""
+  // 格子裡的付款日期(12/10、2026/12/10、12月10日)，回傳 "YYYY-MM-DD" 或 "MM-DD"；沒有就回傳 ""
   const cellDate = v => { const s = String(v || "").trim(); let m = s.match(/(?:(\d{4})\s*[\/\-.年]\s*)?(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*日?/);
     if(!m || +m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[3] > 31) return ""; return (m[1] ? m[1] + "-" : "") + pad(m[2]) + "-" + pad(m[3]); };
-  // 沒寫年份的日期，用參考日期補年份（付款月份比參考月份大，就是前一年）
+  // 沒寫年份的日期，用參考日期補年份(付款月份比參考月份大，就是前一年)
   const fullDate = (v, ref) => { if(!v || v.length > 5) return v || ""; const y = +ref.slice(0, 4), m = +v.slice(0, 2); return `${m > +ref.slice(5, 7) + 1 ? y - 1 : y}-${v}`; };
   function parseSheet(text){
     const rows = parseCsv(text || ""), hi = rows.findIndex(r => r.some(x => x.trim() === "日期"));
@@ -513,11 +513,11 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         paid: names.filter(([c]) => /已付|已繳|付清|^TRUE$/i.test((r[c] || "").trim()) || cellDate(r[c])).map(([, n]) => n),
         paidOn: Object.fromEntries(names.map(([c, n]) => [n, cellDate(r[c])]).filter(x => x[1])),
         courts: cti >= 0 ? (parseInt(r[cti], 10) || 0) : 0,
-        // 給教費（P 欄）註記付給教練的日期
+        // 給教費(P 欄)註記付給教練的日期
         coachPaid: gi >= 0 && /是|已|v|✓|ˇ|[1-9]/i.test(r[gi] || ""), coachPaidOn: gi >= 0 ? cellDate(r[gi]) : "",
-        // 給場費（新增欄）註記建民付給館方的日期
+        // 給場費(新增欄)註記建民付給館方的日期
         venuePaid: vi >= 0 && /是|已|v|✓|ˇ|TRUE|[1-9]/i.test(r[vi] || ""), venuePaidOn: vi >= 0 ? cellDate(r[vi]) : "",
-        // 試算表公式算好的人數和每人金額（網頁人數一樣時，金額照試算表）
+        // 試算表公式算好的人數和每人金額(網頁人數一樣時，金額照試算表)
         nTrain: nT && nT(r), nVenue: nV && nV(r), pv: pV && pV(r), pc: pC && pC(r), pp: pP && pP(r),
         stop: si >= 0 && yes(r[si]), coachOff: ci >= 0 && yes(r[ci]), note: ni >= 0 ? (r[ni] || "").trim() : "" };
     });
@@ -528,10 +528,10 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   const memberByName = n => players().find(m => m.name === n) || null;
   const sheetUnknown = () => S.sheet ? S.sheet.names.filter(n => !memberByName(n)) : [];
   const STOP = "#停課", COFF = "#教練請假", PRAC = "~", LATE = "!";
-  // 請假紀錄表上目前所有的請假、臨時請假、不訓、停課、教練請假（日期|名字、日期|!名字、日期|~名字、日期|#停課、日期|#教練請假）
+  // 請假紀錄表上目前所有的請假、臨時請假、不訓、停課、教練請假(日期|名字、日期|!名字、日期|~名字、日期|#停課、日期|#教練請假)
   const sheetLeaveKeys = () => { const out = []; if(S.sheet) Object.entries(S.sheet.dates).forEach(([d, x]) => {
     x.leave.forEach(n => out.push(d + "|" + n)); (x.late || []).forEach(n => out.push(d + "|" + LATE + n)); (x.practice || []).forEach(n => out.push(d + "|" + PRAC + n)); if(x.stop) out.push(d + "|" + STOP); if(x.coachOff) out.push(d + "|" + COFF); }); return out.sort(); };
-  // 試算表一更新，網頁就自動跟著改（Set 快取，資料一換就重算）
+  // 試算表一更新，網頁就自動跟著改(Set 快取，資料一換就重算)
   let okCache = null, okSrc;
   const okSet = () => { if(S.sheet !== okSrc){ okSrc = S.sheet; okCache = new Set(sheetLeaveKeys()); } return okCache || new Set(); };   // 試算表還沒載入時先當作沒有請假
   // 試算表標「停課」但有人登記「不訓」：不上教練課，場地照訂，來自主練習的人分攤場地費
@@ -557,7 +557,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     });
     S.att = out;
   }
-  // 更新提醒：記住這支手機上次看到的請假紀錄表，有新的變動就列出來（按「知道了」收起）
+  // 更新提醒：記住這支手機上次看到的請假紀錄表，有新的變動就列出來(按「知道了」收起)
   const SEEN = "ylSheetSeen2";
   try { localStorage.removeItem("ylSheetSeen"); } catch(_){}   // 刪掉舊版的提醒紀錄
   const getSeen = () => { try { const v = JSON.parse(localStorage.getItem(SEEN) || "null"); return Array.isArray(v) ? v : null; } catch(_){ return null; } };
@@ -577,14 +577,14 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const isL = k => !"#~!".includes(k.split("|")[1][0]), isP = k => k.split("|")[1][0] === PRAC, isT = k => k.split("|")[1][0] === LATE, is = t => k => k.endsWith("|" + t);
     const lines = [
       ["新增請假", add.filter(isL), fmt], ["取消請假", del.filter(isL), fmt],
-      ["臨時請假（場地費照付）", add.filter(isT), fmt], ["取消臨時請假", del.filter(isT), fmt],
-      ["只打球（不上課）", add.filter(isP), fmt], ["取消只打球", del.filter(isP), fmt],
+      ["臨時請假(場地費照付)", add.filter(isT), fmt], ["取消臨時請假", del.filter(isT), fmt],
+      ["只打球(不上課)", add.filter(isP), fmt], ["取消只打球", del.filter(isP), fmt],
       ["停課", add.filter(is(STOP)), fmtD], ["取消停課", del.filter(is(STOP)), fmtD],
       ["教練請假", add.filter(is(COFF)), fmtD], ["取消教練請假", del.filter(is(COFF)), fmtD]
     ].filter(x => x[1].length).map(([t, ks, f]) => `<div>${t}：${ks.map(f).join("、")}</div>`).join("");
     const dates = [...new Set([...add, ...del].map(k => k.split("|")[0]))].sort();
     const now = d => { if(offReason(d)) return `${md(d)} 停課，不收費`; const ci = classInfo(d);
-      return `${md(d)} 上課 ${ci.n} 人、每人 ${money(ci.pp)}${ci.k ? `，只付場地費 ${ci.k} 人、每人 ${money(ci.pv)}` : ""}${coachOff(d) ? `（${coachOffText(d)}）` : few(d, ci) ? "（上課少於 4 人，要討論是否停課）" : ""}`; };
+      return `${md(d)} 上課 ${ci.n} 人、每人 ${money(ci.pp)}${ci.k ? `，只付場地費 ${ci.k} 人、每人 ${money(ci.pv)}` : ""}${coachOff(d) ? `(${coachOffText(d)})` : few(d, ci) ? "(上課少於 4 人，要討論是否停課)" : ""}`; };
     return `<div class="sheet-alert" role="status">
       <b class="sa-h">${ic("sheet")} 試算表有更新</b>
       ${lines}
@@ -592,12 +592,12 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <div class="actions"><button class="btn small primary" data-act="sheet-ok">知道了</button><a class="btn small" href="${SHEET_URL}" target="_blank" rel="noopener">打開試算表</a></div>
     </div>`;
   }
-  // 寫回雲端時，試算表管的日期不存請假（以試算表為準）
+  // 寫回雲端時，試算表管的日期不存請假(以試算表為準)
   const cloudDoc = doc => !sheetDay(doc.date) ? doc : { date: doc.date, records: Object.fromEntries(Object.entries(doc.records || {}).filter(([, v]) => !SHEET_ST.includes(v))) };
   const seasonOff = d => { if(offReason(d)) return true; const x = seasonOf(d); return !!x && d >= SEASON_FROM && !x.dates.includes(d); };
 
   const pad = n => String(n).padStart(2,"0");
-  // 線條圖示（跟著文字顏色）
+  // 線條圖示(跟著文字顏色)
   const ICONS = {
     sheet: '<path d="M8 3h8l4 4v14H4V3h4z"/><path d="M8 11h8M8 15h8M8 7h4"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -613,9 +613,9 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   const today = () => fmtDate(new Date());
   const shiftDate = (s,n) => { const [y,m,d] = s.split("-").map(Number); return fmtDate(new Date(y,m-1,d+n)); };
   const WD = "日一二三四五六";
-  const labelDate = s => { const [y,m,d] = s.split("-").map(Number); return `${m}月${d}日（${WD[new Date(y,m-1,d).getDay()]}）`; };
+  const labelDate = s => { const [y,m,d] = s.split("-").map(Number); return `${m}月${d}日(${WD[new Date(y,m-1,d).getDay()]})`; };
   const md = s => { const [,m,d] = s.split("-"); return `${+m}/${+d}`; };
-  const mdw = s => { const [y,m,d] = s.split("-").map(Number); return `${m}/${d}（${WD[new Date(y,m-1,d).getDay()]}）`; };
+  const mdw = s => { const [y,m,d] = s.split("-").map(Number); return `${m}/${d}(${WD[new Date(y,m-1,d).getDay()]})`; };
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const money = n => "NT$" + Number(n||0).toLocaleString("zh-TW");
 
@@ -632,9 +632,9 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   const noticeEl = document.getElementById("notice");
   const toastEl = document.getElementById("toast");
   let toastTimer;
-  function toast(msg){ if(typeof staged !== "undefined" && staged.size && /^記下了：/.test(msg)) msg = msg.replace(/^記下了：/, "已暫存：") + "（記得按確認儲存）"; toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 2400); }
+  function toast(msg){ if(typeof staged !== "undefined" && staged.size && /^記下了：/.test(msg)) msg = msg.replace(/^記下了：/, "已暫存：") + "(記得按確認儲存)"; toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 2400); }
   function notice(msg){ noticeEl.textContent = msg || ""; noticeEl.hidden = !msg; }
-  // 資料存在 Google 試算表，透過 Apps Script 的資料接口（Api.gs）讀寫
+  // 資料存在 Google 試算表，透過 Apps Script 的資料接口(Api.gs)讀寫
   const API = "https://script.google.com/macros/s/AKfycbypMOtouElSK96qRdenjKcePDF58TBFmw1pree2OhDxBy0iXvNorCRlhpGdFkCYEbKe/exec";
   async function gs(fn, ...args){
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn, args }) });
@@ -649,34 +649,34 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   const byClassThenStroke = (a, b) => strokeSort.compare(a.name || "", b.name || "");
   const active = () => S.members.filter(m => m.active !== false);
   const players = () => active().filter(m => m.role !== "coach");
-  const nameOf = id => (S.members.find(m => m.id === id) || {}).name || "（已刪除的隊友）";
+  const nameOf = id => (S.members.find(m => m.id === id) || {}).name || "(已刪除的隊友)";
   const dis = () => S.canWrite ? "" : " disabled";
   const tagHtml = m => (m.id === S.settings.manager ? `<span class="tag role">管理</span>` : "")
     + (m.id === S.settings.treasurer ? `<span class="tag role">收錢</span>` : "")
     + (m.id === S.settings.keeper ? `<span class="tag role">管帳</span>` : "");
-  // 財務（收錢的人）和先付場地費的人
+  // 財務(收錢的人)和先付場地費的人
   const treasurerOf = () => active().find(m => m.id === S.settings.treasurer) || null;
   const venuePayerOf = () => null;   // 已取消「先墊場地費」的角色：場地費由財務直接付館方
   const trName = () => (treasurerOf() && S.settings.trNick) || (treasurerOf() || {}).name || "財務";
   const keeperOf = () => active().find(m => m.id === S.settings.keeper) || null;
-  const kpName = () => esc((keeperOf() && S.settings.keeperNick) || (keeperOf() || {}).name || "");   // 管帳（維護試算表、算費用）的人
+  const kpName = () => esc((keeperOf() && S.settings.keeperNick) || (keeperOf() || {}).name || "");   // 管帳(維護試算表、算費用)的人
   const bkName = () => esc(S.settings.bookerNick || "");   // 向館方租借場地的人
   const vpName = () => (venuePayerOf() && S.settings.vpNick) || (venuePayerOf() || {}).name || "負責場地的人";
 
-  // 吉哥已先付清的場地費：12 月（季租前）＋ 1～3 月季租
-  const paidTo = () => "";   // 訂好場地不等於付了：付館方一堂一堂記（網頁按鈕或試算表「給場費」欄）
+  // 吉哥已先付清的場地費：12 月(季租前)＋ 1～3 月季租
+  const paidTo = () => "";   // 訂好場地不等於付了：付館方一堂一堂記(網頁按鈕或試算表「給場費」欄)
   const prepaid = d => !!d && !!paidTo() && d >= FIRST_DAY && d <= paidTo() && !offReason(d);
   const seasonPaid = x => x.paid || (VENUE_PREPAID_TO && x.from >= FIRST_DAY && x.to <= VENUE_PREPAID_TO ? { date: "", method: "已先付清" } : null);
   // 點名頁：請假規則
-  // 下一個請假截止日（每月 15 日，統計下個月）
+  // 下一個請假截止日(每月 15 日，統計下個月)
   const nextDeadline = () => { const t = today(), [y, m, dd] = t.split("-").map(Number); const ny = dd > 15 ? (m === 12 ? y + 1 : y) : y, nm = dd > 15 ? (m === 12 ? 1 : m + 1) : m; return { d: `${ny}-${pad(nm)}-15`, for: nm === 12 ? 1 : nm + 1 }; };
   const leaveBox = () => { const nx = nextDeadline(), bk = bkName() || "負責場地的人";
     const y = `<span class="lv-y">要付</span>`, n = `<span class="lv-n">不用付</span>`;
     return `<div class="rules">
-    <b>請假及出席規則</b>
+    <b>請假規則</b>
     <p class="lv-top">下個月需要請假的，請務必在<strong>每月 15 日前</strong>於 LINE 群組告知，方便${bk}統計人數及預訂場地。</p>
     <p class="lv-chip">統計截止 <i>${mdw(nx.d)}</i>${BOOKED_TO ? `<span>場地訂到 ${md(BOOKED_TO)}</span>` : ""}</p>
-    <p class="lv-h">不同出席狀況的費用規則</p>
+    <p class="lv-h">出席規則</p>
     <table class="lv-t"><thead><tr><th>出席狀況</th><th>場地費</th><th>教練費</th></tr></thead><tbody>
       <tr><td>事先請假<small>填「請假」</small></td><td>${n}</td><td>${n}</td></tr>
       <tr><td>臨時請假<small>填「臨假」</small></td><td>${y}</td><td>${n}</td></tr>
@@ -688,10 +688,10 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <li>當天上課人數若少於 4 人，會再討論是否停課。</li>
       <li>請假及繳費紀錄都會統一登記在<a href="${SHEET_URL}" target="_blank" rel="noopener">團練試算表</a>，網頁也會自動同步更新。</li>
     </ul>
-    ${S.canWrite && sheetUnknown().length ? `<p class="muted"><b class="bad">試算表有對不到的名字：${esc(sheetUnknown().join("、"))}</b>（名字要和隊友名單一樣）</p>` : ""}
+    ${S.canWrite && sheetUnknown().length ? `<p class="muted"><b class="bad">試算表有對不到的名字：${esc(sheetUnknown().join("、"))}</b>(名字要和隊友名單一樣)</p>` : ""}
   </div>`; };
   const contractList = () => `<ul class="rule-list">
-        <li><strong>停場：</strong>每季最多 2 次，要 7 天前告訴館方（颱風除外）；場租下季扣除，不續租就退費。</li>
+        <li><strong>停場：</strong>每季最多 2 次，要 7 天前告訴館方(颱風除外)；場租下季扣除，不續租就退費。</li>
         <li><strong>館方活動：</strong>館方要改期或暫停，場租下季退。</li>
         <li><strong>續約：</strong>到期前兩週要簽約付款，不然會失去優先承租權。</li>
         <li><strong>提前解約：</strong>退費只退 7 折。</li>
@@ -701,7 +701,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(!S.canWrite) return "";
     { const t = today(), [y, m, dd] = t.split("-").map(Number), ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1, end = monthEnd(ny, nm);
       if(dd >= 15 && BOOKED_TO && BOOKED_TO < end) return `<div class="sheet-alert" role="status"><b class="sa-h">${ic("cal")} ${nm} 月場地還沒訂</b>
-        <div>${m} 月 15 日請假已截止，統計好人數後請${bkName() || "負責場地的人"}預訂 ${nm} 月場地（4 人以下 1 面、5 人以上 2 面）。</div>
+        <div>${m} 月 15 日請假已截止，統計好人數後請${bkName() || "負責場地的人"}預訂 ${nm} 月場地(4 人以下 1 面、5 人以上 2 面)。</div>
         <div class="muted">訂好後到「設定」頁把「場地訂到哪天」改成 ${md(end)}，這則提醒就會消失。</div></div>`; }
     const t = today(), x = SEASONS.find(z => z.to >= t && z.dates.length); if(!x) return "";
     if(SEASONS.some(z => z.from > x.to)) return "";   // 下一季已經排好
@@ -711,7 +711,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <div>「${esc(x.name)}」最後一堂 ${md(end)}。館方要求到期前兩週，也就是 <b>${mdw(due)} 前</b>簽約付款，不然會失去優先承租權。</div>
       <div class="muted">在「隊友」頁新增下一季的日期後，這則提醒就會消失。</div></div>`;
   }
-  // 繳費頁：團練規範（2026/11 開會決定），金額照設定即時算；請假規則放在點名頁，這裡不重複
+  // 繳費頁：團練規範(2026/11 開會決定)，金額照設定即時算；請假規則放在點名頁，這裡不重複
   const rulesBox = () => {
     const s = S.settings, tr = esc(trName()), cn = esc(s.coachNick || "教練"), bk = bkName() || "負責場地的人";
     const coach = s.coachHours * s.coachRate, v1 = s.venueHours * s.venueRate, v2 = s.venueHours * s.venueRate2;
@@ -720,18 +720,18 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const vOf = k => (k >= BIG_MIN ? v2 : v1);
     // 一、每人費用
     const table = sec("coin", "每人費用怎麼算？", `<ul>
-      <li><strong>場地費：</strong>${BIG_MIN - 1} 人（含）以下租 1 面（${money(v1)}）；${BIG_MIN} 人（含）以上租 2 面（${money(v2)}），由當週下場的人和臨時請假的人平均分攤。</li>
+      <li><strong>場地費：</strong>${BIG_MIN - 1} 人(含)以下租 1 面(${money(v1)})；${BIG_MIN} 人(含)以上租 2 面(${money(v2)})，由當週下場的人和臨時請假的人平均分攤。</li>
       <li><strong>教練費：</strong>每堂 ${money(coach)}，由當天實際上課人員平均分攤。</li>
-      <li><strong>繳費方式：</strong>場地費及教練費一起交給${tr}，轉帳請提前，現金則於當天繳交。</li>
+      <li><strong>繳費方式：</strong>場地費及教練費一起交給${tr}，轉帳請提前，付現請於當天繳交。</li>
     </ul>
-    ${ks.length ? `<table class="rb-t rb-fee"><thead><tr><th>上課人數</th><th>場地</th><th>每人應付</th></tr></thead><tbody>${ks.map(k => { const t = Math.ceil((vOf(k) + coach) / k), a = Math.ceil(vOf(k) / k), b = t - a; return `<tr><td>${k} 人</td><td>${k >= BIG_MIN ? 2 : 1} 面</td><td>${money(t)}<small>（場地 ${a}＋教練 ${b}）</small></td></tr>`; }).join("")}</tbody></table>
+    ${ks.length ? `<table class="rb-t rb-fee"><thead><tr><th>上課人數</th><th>場地</th><th>每人應付</th></tr></thead><tbody>${ks.map(k => { const t = Math.ceil((vOf(k) + coach) / k), a = Math.ceil(vOf(k) / k), b = t - a; return `<tr><td>${k} 人</td><td>${k >= BIG_MIN ? 2 : 1} 面</td><td>${money(t)}<small>(場地 ${a}＋教練 ${b})</small></td></tr>`; }).join("")}</tbody></table>
     <p class="rb-p">每人費用以總額計算並調整為整數元，多出的零頭存入班費。</p>
     <p class="rb-p">人數越少，每個人分攤的費用就越高。如果確定無法出席，記得在每月 15 日前於群組告知喔！</p>` : ""}`);
     // 二、分工
     const who = sec("people", "團隊分工", `<ul>
       <li><strong>${bk}：</strong>每月 15 日統計出席人數，並向場館預訂場地。</li>
-      ${kpName() && kpName() !== tr ? `<li><strong>${kpName()}：</strong>負責記帳、維護試算表及計算每人應繳費用。</li>
-      <li><strong>${tr}：</strong>負責收費、登記繳費狀況，並統一支付場地費及教練費。</li>` : `<li><strong>${tr}：</strong>負責記帳、維護試算表及計算每人應繳費用，並負責收費、統一支付場地費及教練費。</li>`}
+      ${kpName() && kpName() !== tr ? `<li><strong>${kpName()}：</strong>維護試算表及記帳。</li>
+      <li><strong>${tr}：</strong>收費、登記繳費狀況，並統一支付場地費及教練費。</li>` : `<li><strong>${tr}：</strong>維護試算表及記帳，並收費、登記繳費狀況，統一支付場地費及教練費。</li>`}
     </ul>`);
     // 三、羽球
     const ball = sec("sheet", "羽球採購及使用方式", `<ul>
@@ -757,7 +757,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const r = (S.att[d] && S.att[d].records) || {};
     return Object.keys(r).filter(id => r[id] === "leave").map(nameOf);
   }
-  // 從開課日起每週一次，排到今天之後 8 週；點名過的非固定日期（補課）也算一堂
+  // 從開課日起每週一次，排到今天之後 8 週；點名過的非固定日期(補課)也算一堂
   function schedule(){
     const start = S.settings.start || today();
     const until = shiftDate(today() > start ? today() : start, 56);
@@ -767,8 +767,8 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return [...set].sort().map(d => ({ date: d, status: statusOf(d) }));
   }
   const billable = st => st !== "paused";
-  // 這堂要分攤的人：沒請假的學員（整班暫停就沒有人要付）
-  // 場地費：訂場地時算進來的人平分（不訓、臨時請假也要分攤）；教練費：當天實際上課的人分攤
+  // 這堂要分攤的人：沒請假的學員(整班暫停就沒有人要付)
+  // 場地費：訂場地時算進來的人平分(不訓、臨時請假也要分攤)；教練費：當天實際上課的人分攤
   function classInfo(d){
     const st = statusOf(d);
     const r = (S.att[d] && S.att[d].records) || {};
@@ -777,10 +777,10 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const prac = ids.filter(id => r[id] === "practice" || r[id] === "late"), n = ids.length - prac.length, k = prac.length;
     const f = { ...fees(n + k, d) };
     if(!n){ f.coach = 0; f.session = f.venue; }
-    // 每堂都付給財務：pv＝每人場地費（上課＋臨時請假＋只打球平分）、pc＝每人教練費（上課的人平分）、pp＝上課的人一共要付
+    // 每堂都付給財務：pv＝每人場地費(上課＋臨時請假＋只打球平分)、pc＝每人教練費(上課的人平分)、pp＝上課的人一共要付
     let pv = n + k ? Math.ceil(f.venue / (n + k)) : 0, pc = n ? Math.ceil(f.coach / n) : 0;
     const sd = sheetDay(d);   // 人數和試算表一樣，就照試算表的每人金額，兩邊才對得起來
-    // 沒有臨假、只打球時，上課的人照「總費用÷人數」進位（和試算表每人費用一樣，例如 7 人 3,500 元＝每人 500）
+    // 沒有臨假、只打球時，上課的人照「總費用÷人數」進位(和試算表每人費用一樣，例如 7 人 3,500 元＝每人 500)
     let pp = !k && n ? Math.ceil((f.venue + f.coach) / n) : pv + pc;
     if(sd && sd.nTrain === n && sd.nVenue === n + k && sd.pv > 0){ pv = sd.pv; pc = n ? (sd.pc || 0) : 0; pp = !k && n && sd.pp > 0 ? sd.pp : pv + pc; }
     if(pp < pv) pp = pv;
@@ -791,11 +791,11 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return { st, ids, prac, n, k, pp, pv, pc, f, payers, total: n * pp + k * pv, amt,
       pr: prac.filter(id => r[id] === "practice"), late: prac.filter(id => r[id] === "late") };
   }
-  // 上課（不含不訓、臨時請假）少於 4 人：提醒大家討論要不要停課
+  // 上課(不含不訓、臨時請假)少於 4 人：提醒大家討論要不要停課
   const few = (d, ci) => ci.n > 0 && ci.n < 4 && !coachOff(d);
   const leaveCount = d => players().filter(m => ((S.att[d] && S.att[d].records) || {})[m.id] === "leave").length;
   const payKey = d => "class-" + d;
-  // 繳費紀錄：網頁記的＋試算表名字格填「已付」的（試算表的只讀）
+  // 繳費紀錄：網頁記的＋試算表名字格填「已付」的(試算表的只讀)
   function payRecs(key){
     const out = { ...((S.pay[key] || {}).records || {}) }, x = sheetDay(key.slice(6));
     if(x && x.paid) x.paid.forEach(n => { const m = memberByName(n); if(m && !out[m.id]) out[m.id] = { amount: classInfo(key.slice(6)).amt(m.id), date: fullDate((x.paidOn || {})[n], key.slice(6)) || "", method: "試算表", sheet: true }; });
@@ -807,12 +807,12 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const next = sch.find(i => i.date >= t);
     return next ? next.date : (S.settings.start || t);
   }
-  // 這堂的錢怎麼走：訂場地的人先付場地費，他的課費從裡面扣，差額由財務匯還（或由他補給財務）
+  // 這堂的錢怎麼走：訂場地的人先付場地費，他的課費從裡面扣，差額由財務匯還(或由他補給財務)
   function flowOf(d){
     const ci = classInfo(d), f = ci.f;
     const tr = treasurerOf();
-    const coachPaid = (S.pay[payKey(d)] || {}).coachPaid || (sheetDay(d) && sheetDay(d).coachPaid ? { date: fullDate(sheetDay(d).coachPaidOn, d), method: "試算表", sheet: true } : null);   // 財務付給教練的紀錄（試算表「給教費」有填也算）
-    const venuePaid = (S.pay[payKey(d)] || {}).venuePaid || (sheetDay(d) && sheetDay(d).venuePaid ? { date: fullDate(sheetDay(d).venuePaidOn, d), method: "試算表", sheet: true } : null);   // 付給館方的紀錄（試算表「給場費」有填也算）
+    const coachPaid = (S.pay[payKey(d)] || {}).coachPaid || (sheetDay(d) && sheetDay(d).coachPaid ? { date: fullDate(sheetDay(d).coachPaidOn, d), method: "試算表", sheet: true } : null);   // 財務付給教練的紀錄(試算表「給教費」有填也算)
+    const venuePaid = (S.pay[payKey(d)] || {}).venuePaid || (sheetDay(d) && sheetDay(d).venuePaid ? { date: fullDate(sheetDay(d).venuePaidOn, d), method: "試算表", sheet: true } : null);   // 付給館方的紀錄(試算表「給場費」有填也算)
     const sz = f.season ? seasonOf(d) : null, inSeason = !!sz;
     const pre = prepaid(d);
     const venueDone = pre || (inSeason ? !!seasonPaid(sz) : !!venuePaid);   // 季租看整季付了沒，季租前看這堂
@@ -828,8 +828,8 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       .filter(i => classInfo(i.date).payers.includes(m.id) && !paidRec(i.date, m.id) && !selfSettled(m, i.date))
       .map(i => i.date);
   }
-  // n：分攤場地費的人數（不給就用全部隊友）；4 人以下訂 1 面、5 人以上訂 2 面
-  // 面數優先順序：試算表「面數」欄 → 管理員指定 → 照人數（訂兩面最後只租到一面，改試算表就好）
+  // n：分攤場地費的人數(不給就用全部隊友)；4 人以下訂 1 面、5 人以上訂 2 面
+  // 面數優先順序：試算表「面數」欄 → 管理員指定 → 照人數(訂兩面最後只租到一面，改試算表就好)
   const BIG_MIN = 5;
   const twoCourts = n => n >= BIG_MIN;
   function fees(n, d){
@@ -929,7 +929,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(!S.date) S.date = nextClassDate(sch);
     if(!S.date) S.date = nextClassDate(sch);
     app.innerHTML = sheetAlert() + renewAlert() + ({checkin:viewCheckin, pay:viewPay, stats:viewStats, members:viewMembers})[S.tab](sch);
-    // 重畫後，把剛才打開的下拉選項照樣打開（自動更新不會把它收起來）
+    // 重畫後，把剛才打開的下拉選項照樣打開(自動更新不會把它收起來)
     const seen = {};
     app.querySelectorAll("details").forEach(el => {
       const c = el.className, k = el.dataset.key ? `${S.tab}:${el.dataset.key}` : `${S.tab}:${c}:${seen[c] = (seen[c] || 0) + 1}`;
@@ -942,7 +942,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return `<div class="empty"><b>還沒有隊友喔</b>先到「隊友」加人，就能點名、記帳。<div style="margin-top:14px"><button class="btn primary" data-act="goto" data-tab="members">去加隊友</button></div></div>`;
   }
 
-  // 我的帳單：隊友選一次自己的名字（記在這支手機），打開就看到自己要付多少（只能看）
+  // 我的帳單：隊友選一次自己的名字(記在這支手機)，打開就看到自己要付多少(只能看)
   const ME_KEY = "ylMe";
   const getMe = () => { try { return localStorage.getItem(ME_KEY) || ""; } catch(_){ return ""; } };
   const setMe = v => { try { v ? localStorage.setItem(ME_KEY, v) : localStorage.removeItem(ME_KEY); } catch(_){} };
@@ -972,7 +972,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         const ds = x ? heldDates(liveDates(x)) : pastClasses(sch).map(i => i.date).filter(d => statusOf(d) !== "paused");
         if(!ds.length) return "";
         const a = ds.filter(d => attended(m, d)).length;
-        return `<div class="me-att">🏸 ${x ? "本季" : "開課以來"}出席 <b>${a}</b>／${ds.length} 堂${x ? `<span>（本季共 ${liveDates(x).length} 堂）</span>` : ""}${a === ds.length && a >= 2 ? "　全勤，太棒了！" : ""}</div>`; })()}
+        return `<div class="me-att">🏸 ${x ? "本季" : "開課以來"}出席 <b>${a}</b>／${ds.length} 堂${x ? `<span>(本季共 ${liveDates(x).length} 堂)</span>` : ""}${a === ds.length && a >= 2 ? "　全勤，太棒了！" : ""}</div>`; })()}
       ${owed.length && next.cls !== "" ? `<p class="muted">${how}</p>` : ""}
     </div>`;
   }
@@ -986,20 +986,20 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 
   const adminHintP = text => S.canWrite ? `<p class="muted">${text}</p>` : "";
 
-  // 這堂：日期切換＋人數、每人、場地＋請假名單、截止日（點名、繳費共用一張）
+  // 這堂：日期切換＋人數、每人、場地＋請假名單、截止日(點名、繳費共用一張)
   function classCard(sch, where){
     const d = S.date, nd = nextClassDate(sch), isNext = d === nd, t = today();
     const nav = `<div class="cc-nav">
         <button class="nav" data-act="date" data-n="-1" aria-label="上一堂"${d <= S.settings.start ? " disabled" : ""}>‹</button>
-        <label class="picker"><span><small>${isNext ? "下一堂" : d < t ? "上過的課" : "之後的課"}</small><b class="pk-d">${+d.slice(5, 7)}月${+d.slice(8)}日<i>（${WD[weekday(d)]}）</i></b></span><input type="date" id="datePick" value="${d}" min="${S.settings.start}" aria-label="選擇哪一堂"></label>
+        <label class="picker"><span><small>${isNext ? "下一堂" : d < t ? "上過的課" : "之後的課"}</small><b class="pk-d">${+d.slice(5, 7)}月${+d.slice(8)}日<i>(${WD[weekday(d)]})</i></b></span><input type="date" id="datePick" value="${d}" min="${S.settings.start}" aria-label="選擇哪一堂"></label>
         <button class="nav" data-act="date" data-n="1" aria-label="下一堂">›</button>
       </div>`;
-    const back = isNext ? "" : `<div><button class="link" data-act="date-next">回到下一堂（${md(nd)}）</button></div>`;
+    const back = isNext ? "" : `<div><button class="link" data-act="date-next">回到下一堂(${md(nd)})</button></div>`;
     const box = (cls, body, after = "") => `<div class="next ${cls}">${nav}${body}</div>${back}${where === "checkin" ? after : ""}`;
     const msg = x => `<div class="nx-f">${x}</div>`;
-    if(offReason(d)) return box("off", msg(`這週停課${offReason(d) !== "停課" ? `（${esc(offReason(d))}）` : ""}，不上課、不收費`));
+    if(offReason(d)) return box("off", msg(`這週停課${offReason(d) !== "停課" ? `(${esc(offReason(d))})` : ""}，不上課、不收費`));
     if(seasonOff(d) && statusOf(d) === "planned") return box("off", msg("停課：這天沒租場地，不上課、不收費"),
-      S.canWrite && d >= t ? `<div class="actions"><button class="btn small" data-act="sz-cancel" data-date="${d}">恢復這堂（有租場地）</button></div>` : "");
+      S.canWrite && d >= t ? `<div class="actions"><button class="btn small" data-act="sz-cancel" data-date="${d}">恢復這堂(有租場地)</button></div>` : "");
     if(d < S.settings.start) return box("off", msg(`還沒開課，第一堂是 ${md(S.settings.start)}`));
     const ci = classInfo(d), f = ci.f, lv = leaversOf(d);
     if(ci.st === "paused") return box("off", msg(`停課：${esc(lv.join("、"))} 請假，這週不上課、不收費`), modeSwitch("paused"));
@@ -1014,14 +1014,14 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const goL = on.filter(m => !["absent", "practice", "late"].includes(rec[m.id])), leaveL = active().filter(m => rec[m.id] === "leave"), absentL = on.filter(m => rec[m.id] === "absent");
     const pracLine = (lateL.length ? `<div class="nx-pr"><b>臨時請假</b><span>${nm(lateL)}・只付場地費 ${money(ci.pv)}</span></div>` : "")
       + (pracL.length ? `<div class="nx-pr"><b>只打球</b><span>${nm(pracL)}・只付場地費 ${money(ci.pv)}</span></div>` : "");
-    const fewLine = few(d, ci) && d >= t ? `<div class="nx-warn">上課只有 ${ci.n} 人（不含只打球、臨假），少於 4 人，大家討論一下要不要停課</div>` : "";
+    const fewLine = few(d, ci) && d >= t ? `<div class="nx-warn">上課只有 ${ci.n} 人(不含只打球、臨假)，少於 4 人，大家討論一下要不要停課</div>` : "";
     const who = where === "checkin" && !(S.canWrite && d <= t) ? `<div class="nx-who">
         <p><b>${d <= t ? "出席" : f.coachOff ? "下場" : "上課"}</b>${nm(goL) || "－"}</p>
         ${leaveL.length ? `<p><b>請假</b>${nm(leaveL)}</p>` : ""}
         ${absentL.length ? `<p><b>缺席</b>${nm(absentL)}</p>` : ""}
       </div>` : "";
     const szCancel = S.canWrite && d >= t && statusOf(d) === "planned" && seasonOf(d) && seasonOf(d).dates.includes(d)
-      ? `<div class="actions"><button class="btn small" data-act="sz-cancel" data-date="${d}">這堂停課（場地也退）</button></div>` : "";
+      ? `<div class="actions"><button class="btn small" data-act="sz-cancel" data-date="${d}">這堂停課(場地也退)</button></div>` : "";
     return box("", `<div class="nx-s">
         <div><span>${ic("people")}${f.coachOff ? "下場" : "上課"}</span><b>${ci.n} 人</b></div>
         <div><span>${ic("coin")}每人</span><b>${money(ci.pp).replace("NT$", '<i class="cur">NT$</i>')}</b><small>${ci.pc ? `<i>場地 ${ci.pv}</i><i>教練 ${ci.pc}</i>` : "只收場地費"}</small></div>
@@ -1061,7 +1061,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return h;
   }
 
-  // 繳費（每堂）
+  // 繳費(每堂)
   function viewPay(sch){
     const d = S.date, ci = classInfo(d);
     const key = payKey(d);
@@ -1077,7 +1077,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       const mustPay = who.filter(m => !selfSettled(m, d));
       const paid = mustPay.filter(m => rec[m.id]);
       const unpaid = mustPay.filter(m => !rec[m.id]);
-      // 財務、場地負責人不用轉課費，另外列在下面（財務在前）
+      // 財務、場地負責人不用轉課費，另外列在下面(財務在前)
       const special = who.filter(m => !mustPay.includes(m) && !rec[m.id]).sort((a, b) => isTreasurer(a) - isTreasurer(b));
       const listed = [...unpaid, ...paid, ...who.filter(m => !mustPay.includes(m) && rec[m.id])];
       const total = Object.values(rec).reduce((a,r) => a + Number(r.amount||0), 0);
@@ -1086,7 +1086,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         ${fl.tr ? moneyCard(d, fl, paid.length, mustPay.length, S.canWrite || !mustPay.length ? "" : payList(key, listed, ci.pp, d, "pair")) : ""}
         ${S.canWrite && who.length ? `<h3>記誰付了</h3>
         <p class="muted">點一下記已付，再點一次取消；試算表填了收款日期或「已付款」也會自動打勾。</p>${payList(key, listed, ci.pp, d, "pair")}${unpaid.length ? `<div class="actions"><button class="btn block" data-act="copy-class" data-date="${d}">複製收費訊息</button></div>` : ""}`
-          : fl.tr || !who.length ? "" : `<details class="fold"><summary>大家繳費狀況（已付 ${paid.length}／${mustPay.length} 人）</summary>${payList(key, listed, ci.pp, d, "pair")}</details>`}
+          : fl.tr || !who.length ? "" : `<details class="fold"><summary>大家繳費狀況(已付 ${paid.length}／${mustPay.length} 人)</summary>${payList(key, listed, ci.pp, d, "pair")}</details>`}
         `;
     }
     h += rulesBox();
@@ -1094,13 +1094,13 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   }
 
 
-  // 某人這堂要繳多少（場地＋教練；臨時請假、只打球只付場地）
+  // 某人這堂要繳多少(場地＋教練；臨時請假、只打球只付場地)
   function oweAmount(m, d){
     return classInfo(d).amt(m.id);
   }
 
   // 這堂的錢怎麼走
-  // 這堂錢怎麼走：① 隊友付給吉哥 ② 吉哥付教練、館方（一張卡看完）
+  // 這堂錢怎麼走：① 隊友付給吉哥 ② 吉哥付教練、館方(一張卡看完)
   function moneyCard(d, fl, paidN, mustN, listHtml = ""){
     if(!fl.tr) return "";
     const tr = esc(trName()), cn = esc(S.settings.coachNick || "教練"), s = S.settings;
@@ -1116,10 +1116,10 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const step = (k, t, right = "") => `<div class="po-step"><span class="po-no">${k}</span><b>${t}</b>${right}</div>`;
     const courts = `${cf.two ? 2 : 1} 面 × ${s.venueHours} 小時 × ${num(cf.two ? s.venueRate2 : s.venueRate)}`;
 
-    // ① 大家付給吉哥（場地＋教練），② 吉哥付教練、付館方
+    // ① 大家付給吉哥(場地＋教練)，② 吉哥付教練、付館方
     const ci = fl.ci, mine = ci.payers.includes(fl.tr.id);
     const ln = ci.payers.filter(id => id !== fl.tr.id && !ci.prac.includes(id)).length, lk = ci.payers.filter(id => id !== fl.tr.id && ci.prac.includes(id)).length;
-    const share = row("class", "這堂要收", [ln ? `上課 ${ln} 人 × ${money(pp)}` : "", lk ? `只付場地 ${lk} 人 × ${money(ci.pv)}` : ""].filter(Boolean).join("＋") + (mine ? `（${tr}自己那份不用轉）` : ""), money(got),
+    const share = row("class", "這堂要收", [ln ? `上課 ${ln} 人 × ${money(pp)}` : "", lk ? `只付場地 ${lk} 人 × ${money(ci.pv)}` : ""].filter(Boolean).join("＋") + (mine ? `(${tr}自己那份不用轉)` : ""), money(got),
       `<span class="pill ${paidN >= mustN ? "ok" : early ? "wait" : "bad"}">已付 ${paidN}／${mustN} 人</span>`);
     const coach = fl.coach > 0
       ? row("coach", `付${cn}`, `${s.coachHours} 小時 × ${num(s.coachRate)}`, money(fl.coach), st(!!fl.coachPaid, "coach", fl.coachPaid))
@@ -1127,12 +1127,12 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const venue = row("venue", "付館方", courts, money(fl.venue), fl.pre ? `<span class="pill ok">✓ 已付</span>` : st(fl.venueDone, "venue", fl.venuePaid));
     return `<div class="card payout"><h2>這堂錢怎麼走</h2>
         ${step(1, "大家付給" + tr)}${share}${listHtml ? `<details class="po-list"><summary>看誰付了</summary>${listHtml}</details>` : ""}
-        ${step(2, tr + "付")}${coach}${venue}
+        ${step(2, tr + "付出去")}${coach}${venue}
         ${S.canWrite ? `<div class="po-foot"><b>${due ? `還要付${[!fl.coachPaid && fl.coach ? `教練 ${money(fl.coach)}` : "", !fl.venueDone && fl.venue ? `館方 ${money(fl.venue)}` : ""].filter(Boolean).join("、")}` : "✓ 都付清了"}</b><span class="muted">${left > 0 ? `零頭 ${num(left)} 存班費` : left < 0 ? `還差 ${num(-left)}` : "收支剛好打平"}</span></div>` : ""}
       </div>`;
   }
 
-  // 繳費文件：class-<日期>（保留匯款紀錄）
+  // 繳費文件：class-<日期>(保留匯款紀錄)
   const payDoc = (key, records) => ({ ...(S.pay[key] || {}), date: key.slice(6), records });
   const payLabel = key => `${md(key.slice(6))} `;
 
@@ -1151,7 +1151,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         return `<li class="row"><div class="who"><b>${esc(m.name)}</b></div>${(() => { const fl = flowOf(d), cn = esc(S.settings.coachNick || "教練"), pill = (ok, t, k) => flowPill(ok, (ok ? "✓ 已付給" : "還沒付給") + t, k, d); return `<div class="actions stack">${fl.season ? flowPill(fl.venueDone, fl.venueDone ? "✓ 季租已付館方" : "季租還沒付館方", "spaid", d) : pill(fl.venueDone, "館方", "venue")}${fl.coach > 0 ? pill(!!fl.coachPaid, cn, "coach") : `<span class="pill">教練請假，不用付</span>`}</div>`; })()}</li>`;
       }
       const wait = !r && d && d > today();
-      if(r && r.sheet) return `<li class="row"><div class="who"><b>${esc(m.name)}</b></div><div class="actions"><span class="pill ok" title="試算表上註記已付">✓ 已付${r.date ? " " + md(r.date) : "（試算表）"}</span></div></li>`;
+      if(r && r.sheet) return `<li class="row"><div class="who"><b>${esc(m.name)}</b></div><div class="actions"><span class="pill ok" title="試算表上註記已付">✓ 已付${r.date ? " " + md(r.date) : "(試算表)"}</span></div></li>`;
       const right = `<div class="actions">${S.canWrite
         ? `<button class="pill ${r ? "ok" : wait ? "wait" : "bad"}" data-act="${r ? "pay-del" : "pay-save"}" data-key="${key}" data-id="${m.id}" data-amt="${amt}">${r ? "✓ 已付" : wait ? "待付" : "還沒付"}</button>`
         : `<span class="pill ${r ? "ok" : wait ? "wait" : "bad"}">${r ? "✓ 已付" : wait ? "待付" : "還沒付"}</span>`}</div>`;
@@ -1193,7 +1193,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
           <td class="num ${r.owed.length ? "bad" : "ok"}">${r.owed.length ? `${money(owe)}<small>${r.owed.length} 堂</small>${S.canWrite ? `<button class="link" data-act="copy-one" data-id="${r.m.id}">複製私訊</button>` : ""}` : "✓"}</td>
         </tr>`; }).join("")}</tbody>
       </table></div>
-      <p class="muted">欠費＝上過的課還沒付的錢（場地＋教練）。沒請假就算出席。</p></div>`}
+      <p class="muted">欠費＝上過的課還沒付的錢(場地＋教練)。沒請假就算出席。</p></div>`}
       ${paused.length ? `<div class="card"><h2>停課紀錄</h2><ul class="list">${paused.map(i => `<li class="row"><div class="who"><b>${mdw(i.date)}</b><span class="sub">${i.off ? esc(i.off) : esc(leaversOf(i.date).join("、")) + " 請假"}</span></div></li>`).join("")}</ul></div>` : ""}
       ${seasonCard()}
       ${!held && !paused.length ? `<p class="muted stats-empty">還沒開始上課，第一堂上完後，這裡會開始統計出席和欠費。</p>` : ""}
@@ -1215,7 +1215,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   function specialEditor(){
     const v = (k, fb) => esc(S.draft[k] ?? fb), wd = d => WD[weekday(d)];
     const offs = Object.keys(OFF_DATES).sort(), cts = Object.keys(COURT_FIX).sort();
-    const item = (d, txt, act) => `<li><span><b>${md(d)}（${wd(d)}）</b>${txt}</span><button class="link" data-act="${act}" data-date="${d}">刪除</button></li>`;
+    const item = (d, txt, act) => `<li><span><b>${md(d)}(${wd(d)})</b>${txt}</span><button class="link" data-act="${act}" data-date="${d}">刪除</button></li>`;
     return `<div class="sp-box">
       <h3>場地訂到哪天</h3>
       <div class="fields"><label class="field"><span>每月 15 日訂好下個月，就改成那個月的月底</span><input id="sp_book" type="date" value="${v("sp_book", BOOKED_TO)}"></label></div>
@@ -1229,7 +1229,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <ul class="sp-list">${cts.map(d => item(d, `開 ${COURT_FIX[d]} 面`, "sp-ct-del")).join("") || `<li class="muted">沒有</li>`}</ul>
       <div class="fields"><label class="field"><span>日期</span><input id="sp_ct_d" type="date" value="${v("sp_ct_d", "")}"></label><label class="field"><span>開幾面</span><select id="sp_ct_n"><option value="1"${v("sp_ct_n", "2") === "1" ? " selected" : ""}>1 面</option><option value="2"${v("sp_ct_n", "2") === "2" ? " selected" : ""}>2 面</option></select></label></div>
       <div class="actions"><button class="btn small" data-act="sp-ct-add">加入</button></div>
-      <p class="muted">以試算表「面數」為準（只租到 1 面就把面數改成 1，金額自動重算）；試算表沒填才用這裡的設定，再沒有就照人數算。</p>
+      <p class="muted">以試算表「面數」為準(只租到 1 面就把面數改成 1，金額自動重算)；試算表沒填才用這裡的設定，再沒有就照人數算。</p>
     </div>`;
   }
 
@@ -1251,7 +1251,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return `<div class="card">
       <h2>班費收支</h2>
       ${!fi.items.length && !fi.extra ? `<p class="muted">還沒有收支紀錄。</p>` : `<div class="summary">
-        <div class="stat ok"><b>${money(fi.extra + fi.inc)}</b><span>收入${fi.extra ? `（含零頭 ${num(fi.extra)}）` : ""}</span></div>
+        <div class="stat ok"><b>${money(fi.extra + fi.inc)}</b><span>收入${fi.extra ? `(含零頭 ${num(fi.extra)})` : ""}</span></div>
         <div class="stat bad"><b>${money(fi.out)}</b><span>支出</span></div>
         <div class="stat"><b>${money(fi.bal)}</b><span>結餘</span></div>
       </div>`}
@@ -1274,7 +1274,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   const attended = (m, d) => classInfo(d).ids.includes(m.id) && !["absent", "late"].includes(((S.att[d] || {}).records || {})[m.id]);
   const heldDates = ds => ds.filter(d => d <= today() && !["planned", "paused"].includes(statusOf(d)));
 
-  // ---------- 季末結算（複製到 LINE） ----------
+  // ---------- 季末結算(複製到 LINE) ----------
   function seasonReport(){
     const t = today(), x = SEASONS.find(z => z.to >= t) || SEASONS[SEASONS.length - 1]; if(!x) return "";
     const sch = schedule(), sc = seasonCalc(x), N = sc.N, num = v => Number(v).toLocaleString("en-US");
@@ -1283,10 +1283,10 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const owe = players().map(m => ({ m, ds: owedBy(m, sch).filter(d => x.dates.includes(d)) })).filter(o => o.ds.length);
     const fi = fundInfo(sch);
     return `🏸【${S.settings.group}】${x.name}${done ? "結算" : "到目前為止"}\n` +
-      `上課 ${held.length} 堂${sc.paused ? `、停課 ${sc.paused} 堂` : ""}（共 ${N} 堂${done ? "" : `，還有 ${N - sc.done - sc.paused} 堂`}）\n\n` +
+      `上課 ${held.length} 堂${sc.paused ? `、停課 ${sc.paused} 堂` : ""}(共 ${N} 堂${done ? "" : `，還有 ${N - sc.done - sc.paused} 堂`})\n\n` +
       `📋 出席\n${att.map(a => `${a.m.name} ${a.n} 堂`).join("、")}\n\n` +
       `💰 課費\n${owe.length ? owe.map(o => `${o.m.name} 還沒付 ${o.ds.length} 堂，${money(o.ds.reduce((a, d) => a + oweAmount(o.m, d), 0))}`).join("\n") : "大家都已付 👍"}\n\n` +
-      `🏟️ 季租場地\n${S.settings.bookerNick ? `${S.settings.bookerNick}租借，` : ""}${trName()}${seasonPaid(x) ? "已" : "要"}匯款給館方 ${num(sc.total)}（${N} 堂），已上 ${sc.done} 堂、課費收回 ${num(sc.back)}\n\n` +
+      `🏟️ 季租場地\n${S.settings.bookerNick ? `${S.settings.bookerNick}租借，` : ""}${trName()}${seasonPaid(x) ? "已" : "要"}匯款給館方 ${num(sc.total)}(${N} 堂)，已上 ${sc.done} 堂、課費收回 ${num(sc.back)}\n\n` +
       `🪙 班費結餘 ${money(fi.bal)}\n` +
       `謝謝大家${done ? "這一季" : ""}的努力，下次球場見！`;
   }
@@ -1306,12 +1306,12 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         <div><span>${paid ? "✓ 已付館方" : "還沒付館方"}</span><b>${money(total).replace("NT$", '<i class="cur">NT$</i>')}</b><small>${N} 堂 × ${num(per)}</small></div>
         <div><span>上課進度</span><b>${done + paused}／${N} 堂</b><small>${started ? `還有 ${N - done - paused} 堂` : `${md(ds[0] || x.from)}～${md(ds[ds.length - 1] || x.to)}`}</small></div>
       </div>
-      ${auto ? "" : `<div class="sz-paid ${paid ? "ok" : "bad"}">${paid ? `✓ 季租已匯給館方（${md(paid.date)}・${esc(paid.method || "")}）` : "季租還沒匯給館方"}${S.canWrite && !auto ? ` <button class="link" data-act="spaid-${paid ? "undo" : "save"}" data-date="${liveDates(x)[0] || x.from}">${paid ? "取消紀錄" : "記下已匯款"}</button>` : ""}</div>`}
+      ${auto ? "" : `<div class="sz-paid ${paid ? "ok" : "bad"}">${paid ? `✓ 季租已匯給館方(${md(paid.date)}・${esc(paid.method || "")})` : "季租還沒匯給館方"}${S.canWrite && !auto ? ` <button class="link" data-act="spaid-${paid ? "undo" : "save"}" data-date="${liveDates(x)[0] || x.from}">${paid ? "取消紀錄" : "記下已匯款"}</button>` : ""}</div>`}
       ${offs.length ? `<p class="sz-dates">停課：${offs.map(d => { const r = offReason(d); return md(d) + (r && r !== "停課" ? " " + esc(r) : ""); }).join("、")}</p>` : ""}
       ${started ? `<div class="sz-bar" role="img" aria-label="已上課 ${pct(back)}"><i class="ok" style="width:${pct(back)}"></i><i class="warn" style="width:${pct(paused * per)}"></i></div>
       <table class="calc sz-calc">
         <tr><td><i class="sz-dot ok"></i>已上 ${done} 堂，課費收回場地費</td><td></td><td>${money(back)}</td></tr>
-        ${paused ? `<tr><td><i class="sz-dot warn"></i>停課 ${paused} 堂（場地費下季扣除）</td><td></td><td>${money(paused * per)}</td></tr>` : ""}
+        ${paused ? `<tr><td><i class="sz-dot warn"></i>停課 ${paused} 堂(場地費下季扣除)</td><td></td><td>${money(paused * per)}</td></tr>` : ""}
         <tr><td><i class="sz-dot"></i>還沒上的 ${N - done - paused} 堂</td><td></td><td>${money(later)}</td></tr>
         <tr class="total"><td>季租合計</td><td></td><td>${money(total)}</td></tr>
       </table>` : ""}
@@ -1347,7 +1347,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const sum = k => rows.reduce((a, r) => a + r[k], 0);
     const settled = rows.filter(r => !r.left && r.venueDone && r.coachDone);
     const ok = (b, t) => `<td class="num ${b ? "ok" : "bad"}">${b ? "✓ " + t : t}<small>${b ? "已付" : "還沒付"}</small></td>`;
-    if(!S.canWrite) return `<details class="fold card"><summary>收支對帳（${rows.length} 堂）</summary>${ledgerInner()}</details>`;
+    if(!S.canWrite) return `<details class="fold card"><summary>收支對帳(${rows.length} 堂)</summary>${ledgerInner()}</details>`;
     return `<div class="card">
       <h2>收支對帳</h2>${ledgerInner()}</div>`;
     function ledgerInner(){ return `
@@ -1373,7 +1373,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       const ids = classInfo(r.d).ids;
       players().forEach(m => {
         const going = ids.includes(m.id), self = going && selfSettled(m, r.d);
-        out.push([r.d, m.name, STN[rec[m.id]] || (going ? "出席" : ""), going ? r.amt(m.id) : 0, !going ? "" : self ? "免付（財務）" : pay[m.id] ? "已付" : "還沒付"]);
+        out.push([r.d, m.name, STN[rec[m.id]] || (going ? "出席" : ""), going ? r.amt(m.id) : 0, !going ? "" : self ? "免付(財務)" : pay[m.id] ? "已付" : "還沒付"]);
       });
     });
     const csv = "\ufeff" + out.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\r\n");
@@ -1412,13 +1412,13 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     };
     const sec = (key, title, body, sub = "") => `<details class="sec card" data-key="${key}"><summary><h2>${title}</h2>${sub ? `<small>${sub}</small>` : ""}</summary><div class="sec-b">${body}</div></details>`;
     const fld = (k, label, type = "text", extra = "") => `<label class="field"${type === "full" ? ' style="grid-column:1/-1"' : ""}><span>${label}</span><input id="set_${k}"${type === "number" ? ' type="number" inputmode="decimal" min="0" step="0.5"' : type === "int" ? ' type="number" inputmode="numeric" min="0"' : type === "date" ? ' type="date"' : ""}${extra} value="${v("set_" + k, s[k])}"${dis()}></label>`;
-    const pick = (k, label) => `<label class="field"><span>${label}</span><select id="set_${k}"${dis()}><option value="">（沒有指定）</option>${on.map(m => `<option value="${m.id}"${(d["set_" + k] ?? s[k]) === m.id ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</select></label>`;
+    const pick = (k, label) => `<label class="field"><span>${label}</span><select id="set_${k}"${dis()}><option value="">(沒有指定)</option>${on.map(m => `<option value="${m.id}"${(d["set_" + k] ?? s[k]) === m.id ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</select></label>`;
     const team = `${on.length ? `<ul class="list pair">${on.map(row).join("")}</ul>` : `<p class="muted">名單還是空的，用下面加入第一位隊友。</p>`}
-      ${off.length ? `<h3>暫時停課（${off.length} 人）</h3><p class="muted">不點名、不分攤，以前的紀錄都留著。</p><ul class="list pair">${off.map(row).join("")}</ul>` : ""}
+      ${off.length ? `<h3>暫時停課(${off.length} 人)</h3><p class="muted">不點名、不分攤，以前的紀錄都留著。</p><ul class="list pair">${off.map(row).join("")}</ul>` : ""}
       <h3>加入新隊友</h3>
       <div class="fields">
         <label class="field"><span>姓名</span><input id="newName" placeholder="例如：陳小美" value="${v("newName")}"${dis()}></label>
-        <label class="field"><span>備註（可不填）</span><input id="newNote" placeholder="例如：運輪放球館" value="${v("newNote")}"${dis()}></label>
+        <label class="field"><span>備註(可不填)</span><input id="newNote" placeholder="例如：運輪放球館" value="${v("newNote")}"${dis()}></label>
       </div>
       <div class="actions"><button class="btn primary" data-act="add"${dis()}>加進名單</button></div>`;
     const fee = `<h3>課程</h3>
@@ -1427,7 +1427,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <div class="fields role-f">${fld("coachHours", "教練課幾小時", "number")}${fld("coachRate", "教練每小時", "int")}${fld("venueHours", "場地租幾小時", "number")}${fld("venueRate", "1 面每小時", "int")}${fld("venueRate2", "2 面每小時", "int")}</div>
       <p class="muted">場地費都填身障半價後的價格。</p>
       <h3>人員</h3>
-      <div class="fields role-f">${pick("treasurer", "收錢")}${fld("trNick", "稱呼", "text", ' placeholder="例如：建民"')}${pick("keeper", "管帳")}${fld("keeperNick", "稱呼", "text", ' placeholder="例如：吉哥"')}${pick("manager", "管理員")}${fld("bookerNick", "訂場地", "text", ' placeholder="例如：芳玉"')}${fld("payInfo", "收款方式（大家看得到）", "full", ' placeholder="例如：轉帳或現金"')}</div>`;
+      <div class="fields role-f">${pick("treasurer", "收錢")}${fld("trNick", "稱呼", "text", ' placeholder="例如：建民"')}${pick("keeper", "管帳")}${fld("keeperNick", "稱呼", "text", ' placeholder="例如：吉哥"')}${pick("manager", "管理員")}${fld("bookerNick", "訂場地", "text", ' placeholder="例如：芳玉"')}${fld("payInfo", "收款方式(大家看得到)", "full", ' placeholder="例如：轉帳或現金"')}</div>`;
     return `<p class="muted">改完記得按下方「確認儲存」，才會存進雲端。</p>
       ${sec("team", "隊友", team, `${on.length} 人上課${off.length ? `・${off.length} 人暫停` : ""}`)}
       ${sec("fee", "課程和費用", fee)}
@@ -1446,7 +1446,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   app.addEventListener("input", e => { if(e.target.id) S.draft[e.target.id] = e.target.value; });
   app.addEventListener("change", e => {
     const t = e.target;
-    // 開課日（12/5）之前的日期不列，選到更早就跳回開課日
+    // 開課日(12/5)之前的日期不列，選到更早就跳回開課日
     const clamp = v => v < S.settings.start ? S.settings.start : v;
     if(t.id === "mePick"){ setMe(t.value); S.meEdit = false; render(); return; }
     if(t.id === "datePick" && t.value){ S.date = clamp(t.value); render(); }
@@ -1480,13 +1480,13 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         const d = b.dataset.date, x = seasonOf(d); if(!x) { toast("這天不在任何一季裡"); break; }
         const was = x.dates.includes(d);
         toggleSeasonDate(d); render();
-        toast(`記下了：${md(d)} ${was ? "停課（場地也退），記得 7 天前通知館方" : "恢復上課"}`);
+        toast(`記下了：${md(d)} ${was ? "停課(場地也退)，記得 7 天前通知館方" : "恢復上課"}`);
         break;
       }
       case "sp-off-add": {
         const d = S.draft.sp_off_d, r = (S.draft.sp_off_r || "").trim() || "停課";
         if(!d){ toast("請選日期"); break; }
-        OFF_DATES[d] = r; saveSpecial(); delete S.draft.sp_off_d; delete S.draft.sp_off_r; render(); toast(`記下了：${md(d)} 停課（${r}），記得 7 天前通知館方`); break;
+        OFF_DATES[d] = r; saveSpecial(); delete S.draft.sp_off_d; delete S.draft.sp_off_r; render(); toast(`記下了：${md(d)} 停課(${r})，記得 7 天前通知館方`); break;
       }
       case "sp-off-del": { const d = b.dataset.date; delete OFF_DATES[d]; saveSpecial(); render(); toast(`記下了：${md(d)} 恢復上課`); break; }
       case "sp-ct-add": {
@@ -1531,7 +1531,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         S.att[date] = doc;
         render();
         write("attendance/"+date, save("attendance", date, cloudDoc(doc)));
-        if(hasLeave && !hadLeave) toast(mode === "single" ? "已記請假，其他人照上" : "有人請假，這週先停課（也可以改成其他人照上）");
+        if(hasLeave && !hadLeave) toast(mode === "single" ? "已記請假，其他人照上" : "有人請假，這週先停課(也可以改成其他人照上)");
         else if(!hasLeave && hadLeave) toast("沒人請假了，這週照常上團課");
         break;
       }
@@ -1600,7 +1600,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       case "copy-season":
       case "copy-one": {
         let text;
-        const tr = trName(), info = S.settings.payInfo ? `（${S.settings.payInfo}）` : "";
+        const tr = trName(), info = S.settings.payInfo ? `(${S.settings.payInfo})` : "";
         if(act === "copy-class"){
           const d = b.dataset.date, fl = flowOf(d), ci = fl.ci;
           const rec = payRecs(payKey(d));
@@ -1609,7 +1609,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
           const who = [leave.length ? `${leave.join("、")}請假` : "", late.length ? `${late.join("、")}臨假` : "", prac.length ? `${prac.join("、")}只打球` : ""].filter(Boolean);
           const venueOnly = [late.length ? "臨假" : "", prac.length ? "只打球" : ""].filter(Boolean).join("、");
           text = `🏸【${S.settings.group}】${labelDate(d)}課費\n` +
-            `上課 ${ci.n} 位${who.length ? `（${who.join("，")}）` : ""}\n` +
+            `上課 ${ci.n} 位${who.length ? `(${who.join("，")})` : ""}\n` +
             `場地 ${cf.two ? 2 : 1} 面 ${money(cf.venue)} ÷ ${ci.n + ci.k} 位＝每人 ${money(ci.pv)}\n` +
             (cf.coach ? `教練 ${money(cf.coach)} ÷ ${ci.n} 位＝每人 ${money(ci.pc)}\n👉 上課每人 ${money(ci.pp)}${venueOnly ? `；${venueOnly}只付場地 ${money(ci.pv)}` : ""}\n` : `這堂教練請假，只收場地費\n👉 每人 ${money(ci.pv)}\n`) +
             (treasurerOf() ? `轉帳請提前轉給${tr}${info}，現金當天交。\n` : "") +
@@ -1683,7 +1683,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     }
   });
 
-  // ---------- data（Google 試算表） ----------
+  // ---------- data(Google 試算表) ----------
   let pendingWrites = 0;
   const CACHE = "ylCache";
   const hhmm = t => { const x = new Date(t); return `${x.getMonth() + 1}/${x.getDate()} ${pad(x.getHours())}:${pad(x.getMinutes())}`; };
@@ -1702,7 +1702,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       const sv = (d.settings || {}).seasons;
       setSeasons(sv && Array.isArray(sv.list) ? sv.list : DEF_SEASONS);
       setSpecial((d.settings || {}).special);
-      // 刪掉舊版「管理員確認」用的雲端紀錄（管理員登入時自動清掉一次）
+      // 刪掉舊版「管理員確認」用的雲端紀錄(管理員登入時自動清掉一次)
       if(S.canWrite && (d.settings || {}).sheetok && !S.oldOkGone){ S.oldOkGone = true; gs("deleteDoc", S.pw, "settings", "sheetok").catch(() => { S.oldOkGone = false; }); }
       const fd = (d.settings || {}).fund;
       S.fund = { items: fd && Array.isArray(fd.items) ? fd.items : [] };
@@ -1750,7 +1750,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(/[?&]openExternalBrowser=1/.test(location.search)){ const u = new URL(location.href); u.searchParams.delete("openExternalBrowser"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     const remember = () => { try { localStorage.setItem(KEY, "installed"); } catch(_){} };
-    // 從桌面圖示打開過，就記下來（Android 的桌面 App 和 Chrome 共用這份紀錄）
+    // 從桌面圖示打開過，就記下來(Android 的桌面 App 和 Chrome 共用這份紀錄)
     if(standalone){ remember(); return; }
     const ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
     const ios = /iPhone|iPad|iPod/.test(ua) || ipad, android = /Android/.test(ua);
@@ -1817,7 +1817,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") idleCheck(); });
   function renderAdminBar(){
     if(!S.online){ adminBar.hidden = true; return; }
-    // 登入表單和管理員模式列都放在頁面最下方（頁尾上面）
+    // 登入表單和管理員模式列都放在頁面最下方(頁尾上面)
     const topWrap = document.getElementById("notice").parentNode, footEl = document.getElementById("foot");
     if(S.canWrite || S.loginOpen){ if(adminBar.previousElementSibling !== footEl.previousElementSibling || adminBar.nextElementSibling !== footEl) footEl.before(adminBar); adminBar.classList.add("wrap", "login-bottom"); }
     else if(adminBar.parentNode !== topWrap){ topWrap.prepend(adminBar); adminBar.classList.remove("wrap", "login-bottom"); }
@@ -1825,7 +1825,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(S.canWrite){
       adminBar.innerHTML = `<div class="admin on"><span><b>管理員模式</b><small class="muted" style="display:block">${S.remember ? "這支手機會記住登入" : "2 小時沒動作會自動登出"}</small></span><button class="btn small" id="logoutBtn">登出</button></div>`;
     } else if(S.loginOpen){
-      adminBar.innerHTML = `<form class="admin" id="loginForm"><label class="field" style="flex:1 1 180px"><span>管理密碼</span><input id="pwInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><button class="btn small" type="button" id="pwShow">顯示</button><button class="btn small primary" type="submit">登入</button><button class="btn small" type="button" id="loginCancel">先不要</button><label class="remember"><input type="checkbox" id="pwRemember">這是我的手機，記住我（沒勾：關網頁或 2 小時沒動就登出）</label><span id="pwHint" class="muted" style="flex-basis:100%" hidden>密碼不對喔。按「顯示」看一下：英數要半形，也注意瀏覽器有沒有自動帶入舊密碼。</span></form>`;
+      adminBar.innerHTML = `<form class="admin" id="loginForm"><label class="field" style="flex:1 1 180px"><span>管理密碼</span><input id="pwInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><button class="btn small" type="button" id="pwShow">顯示</button><button class="btn small primary" type="submit">登入</button><button class="btn small" type="button" id="loginCancel">先不要</button><label class="remember"><input type="checkbox" id="pwRemember">這是我的手機，記住我(沒勾：關網頁或 2 小時沒動就登出)</label><span id="pwHint" class="muted" style="flex-basis:100%" hidden>密碼不對喔。按「顯示」看一下：英數要半形，也注意瀏覽器有沒有自動帶入舊密碼。</span></form>`;
       setTimeout(() => { const el = document.getElementById("pwInput"); if(el) el.focus(); }, 0);
     } else {
       adminBar.hidden = true; adminBar.innerHTML = "";
