@@ -1118,7 +1118,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const venue = row("venue", "付館方", courts, money(fl.venue), fl.pre ? `<span class="pill ok">✓ 已付</span>` : st(fl.venueDone, "venue", fl.venuePaid));
     return `<div class="card payout"><h2>這堂錢怎麼走</h2>
         ${step(1, "大家付給" + tr)}${share}${listHtml ? `<details class="po-list"><summary>看誰付了</summary>${listHtml}</details>` : ""}
-        ${step(2, tr + "付出去")}${coach}${venue}
+        ${step(2, tr + "付")}${coach}${venue}
         ${S.canWrite ? `<div class="po-foot"><b>${due ? `還要付${[!fl.coachPaid && fl.coach ? `教練 ${money(fl.coach)}` : "", !fl.venueDone && fl.venue ? `館方 ${money(fl.venue)}` : ""].filter(Boolean).join("、")}` : "✓ 都付清了"}</b><span class="muted">${left > 0 ? `零頭 ${num(left)} 存班費` : left < 0 ? `還差 ${num(-left)}` : "收支剛好打平"}</span></div>` : ""}
       </div>`;
   }
