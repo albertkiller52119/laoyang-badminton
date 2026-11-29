@@ -711,24 +711,26 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const sec = (icon, title, body) => `<div class="rb-sec"><h4>${ic(icon)}${title}</h4>${body}</div>`;
     const all = players().length, ks = []; for(let k = all; k >= 3 && ks.length < 6; k--) ks.push(k);
     const vOf = k => (k >= BIG_MIN ? v2 : v1);
-    // 一、每人多少、怎麼付
-    const table = sec("coin", "每人付多少？", `<ul>
-      <li><strong>場地費：</strong>${BIG_MIN - 1} 人以下訂 1 面（${money(v1)}），${BIG_MIN} 人以上訂 2 面（${money(v2)}），當週下場的人平分。</li>
-      <li><strong>教練費：</strong>每堂 ${money(coach)}，上課的人平分。</li>
-      <li><strong>怎麼付：</strong>兩筆一起付給${tr}，轉帳請提前，現金當天交。</li>
+    // 一、每人費用
+    const table = sec("coin", "每人費用怎麼算？", `<ul>
+      <li><strong>場地費：</strong>${BIG_MIN - 1} 人（含）以下租 1 面（${money(v1)}）；${BIG_MIN} 人（含）以上租 2 面（${money(v2)}），由當週出席人員平均分攤。</li>
+      <li><strong>教練費：</strong>每堂 ${money(coach)}，由當天實際上課人員平均分攤。</li>
+      <li><strong>繳費方式：</strong>場地費及教練費一起交給${tr}，轉帳請提前，現金則於當天繳交。</li>
     </ul>
-    ${ks.length ? `<table class="rb-t rb-fee"><thead><tr><th>上課</th><th>場地</th><th>每人</th></tr></thead><tbody>${ks.map(k => { const t = Math.ceil((vOf(k) + coach) / k), a = Math.ceil(vOf(k) / k), b = t - a; return `<tr><td>${k} 人</td><td>${k >= BIG_MIN ? 2 : 1} 面</td><td>${money(t)}<small>場地 ${a}＋教練 ${b}</small></td></tr>`; }).join("")}</tbody></table>
-    <p class="rb-p">零頭進位到整數元，多的存班費。人越少分攤越多，要請假記得 15 日前說喔！</p>` : ""}`);
+    ${ks.length ? `<table class="rb-t rb-fee"><thead><tr><th>上課人數</th><th>場地</th><th>每人應付</th></tr></thead><tbody>${ks.map(k => { const t = Math.ceil((vOf(k) + coach) / k), a = Math.ceil(vOf(k) / k), b = t - a; return `<tr><td>${k} 人</td><td>${k >= BIG_MIN ? 2 : 1} 面</td><td>${money(t)}<small>（場地${a}＋教練${b}）</small></td></tr>`; }).join("")}</tbody></table>
+    <p class="rb-p">每人費用以總額計算並調整為整數元，多出的零頭存入班費。</p>
+    <p class="rb-p">人數越少，每個人分攤的費用就越高。如果確定無法出席，記得在每月 15 日前於群組告知喔！</p>` : ""}`);
     // 二、分工
-    const who = sec("people", "誰負責什麼？", `<ul>
-      <li><strong>${bk}：</strong>每月 15 日照出席向場館訂場地。</li>
-      ${kpName() && kpName() !== tr ? `<li><strong>${kpName()}：</strong>管帳，維護試算表、算每人費用。</li>
-      <li><strong>${tr}：</strong>收錢、記誰付了，再付館方和${cn}。</li>` : `<li><strong>${tr}：</strong>維護試算表、算每人費用，收場地費和教練費，付館方和${cn}。</li>`}
+    const who = sec("people", "團隊分工", `<ul>
+      <li><strong>${bk}：</strong>每月 15 日統計出席人數，並向場館預訂場地。</li>
+      ${kpName() && kpName() !== tr ? `<li><strong>${kpName()}：</strong>負責記帳、維護試算表及計算每人應繳費用。</li>
+      <li><strong>${tr}：</strong>負責收費、登記繳費狀況，並統一支付場地費及教練費。</li>` : `<li><strong>${tr}：</strong>負責記帳、維護試算表及計算每人應繳費用，並負責收費、統一支付場地費及教練費。</li>`}
     </ul>`);
     // 三、羽球
-    const ball = sec("sheet", "羽球怎麼買？", `<ul>
-      <li>教練費不含球。練習用教練的舊球；新球向許教練買耐打的無牌球，每桶 NT$650，用多少買多少、大家平分，不另收公積金。</li>
-      <li>新球先給單、雙打用，退役再當練習球；舊球壞了，看球箱剩多少補 1～2 桶。</li>
+    const ball = sec("sheet", "羽球採購及使用方式", `<ul>
+      <li><strong>費用原則：</strong>教練費不包含羽球耗材，平時練習球由教練提供舊球。</li>
+      <li><strong>採購方式：</strong>新球採「用多少、買多少、大家平均分攤」的方式，不另外收取固定公積金。</li>
+      <li><strong>使用方式：</strong>新球優先提供單打、雙打使用，退役後再轉為練習球；舊球損壞淘汰後，再依球箱剩餘數量決定是否補購 1～2 桶。</li>
     </ul>`);
     return `<details class="rules rb">
     <summary><b>收費和分工</b></summary>
