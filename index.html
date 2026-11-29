@@ -762,10 +762,13 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const r = (S.att[d] && S.att[d].records) || {};
     return Object.keys(r).filter(id => r[id] === "leave").map(nameOf);
   }
-  // 從開課日起每週一次，排到今天之後 8 週；點名過的非固定日期(補課)也算一堂
+  // 從開課日起每週一次，排到今天之後 8 週，試算表排得更遠就排到試算表最後一週；點名過的非固定日期(補課)也算一堂
+  const sheetDates = () => (S.sheet && S.sheet.dates ? Object.keys(S.sheet.dates).sort() : []);
   function schedule(){
     const start = S.settings.start || today();
-    const until = shiftDate(today() > start ? today() : start, 56);
+    let until = shiftDate(today() > start ? today() : start, 56);
+    const last = sheetDates().slice(-1)[0];
+    if(last && last > until) until = last;
     const extra = Object.keys(S.att).filter(d => d >= start && !offReason(d) && Object.keys(S.att[d].records || {}).length);
     const set = new Set(extra);
     for(let w = start, g = 0; w <= until && g < 600; w = shiftDate(w, 7), g++) if(!seasonOff(w)) set.add(w);
@@ -1514,7 +1517,8 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       case "fund-del": { const it = (S.fund.items || []).find(i => i.id === id); if(!it) break; S.fund.items = S.fund.items.filter(i => i.id !== id); saveFund(); render(); toast(`記下了：刪除 ${it.what}`); break; }
       case "me-cancel": S.meEdit = false; render(); break;
       case "date": {
-        const dates = schedule().map(i => i.date);
+        // 上一堂／下一堂：照課表走，試算表標停課的週也停一下(會顯示停課原因)
+        const dates = [...new Set([...schedule().map(i => i.date), ...sheetDates().filter(x => x >= S.settings.start && offReason(x))])].sort();
         const n = +b.dataset.n, i = dates.indexOf(S.date);
         if(i >= 0 && dates[i+n]) S.date = dates[i+n];
         else if(i < 0){ const nb = n > 0 ? dates.find(d => d > S.date) : [...dates].reverse().find(d => d < S.date); S.date = nb || stepWeek(S.date, n); }
