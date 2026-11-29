@@ -953,7 +953,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const ps = players(); if(!ps.length) return "";
     const id = getMe(), m = ps.find(x => x.id === id);
     if(!m || S.meEdit) return `<div class="me"><label class="field"><span>看自己的帳單</span><select id="mePick"><option value="">－ 選你的名字 －</option>${ps.slice().sort(byClassThenStroke).map(x => `<option value="${x.id}"${x.id === id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>${m ? `<div><button class="link" data-act="me-cancel">取消</button></div>` : ""}</div>`;
-    const nd = S.date || nextClassDate(sch), ci = classInfo(nd), rec = ((S.att[nd] || {}).records || {})[m.id], tr0 = esc(trName()), how = `轉帳請提前，現金當天交給${tr0}${S.settings.payInfo ? "・" + esc(S.settings.payInfo) : ""}`;
+    const nd = S.date || nextClassDate(sch), ci = classInfo(nd), rec = ((S.att[nd] || {}).records || {})[m.id], tr0 = esc(trName()), how = `轉帳請提前，付現當天交給${tr0}${S.settings.payInfo ? "・" + esc(S.settings.payInfo) : ""}`;
     let next;
     if(nd < S.settings.start) next = { cls: "mute", big: "還沒開課", note: `第一堂 ${md(S.settings.start)}` };
     else if(offReason(nd) || seasonOff(nd) || ci.st === "paused") next = { cls: "mute", big: "停課", note: "這週不用付" };
@@ -1615,7 +1615,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
             `上課 ${ci.n} 位${who.length ? `(${who.join("，")})` : ""}\n` +
             `場地 ${cf.two ? 2 : 1} 面 ${money(cf.venue)} ÷ ${ci.n + ci.k} 位＝每人 ${money(ci.pv)}\n` +
             (cf.coach ? `教練 ${money(cf.coach)} ÷ ${ci.n} 位＝每人 ${money(ci.pc)}\n👉 上課每人 ${money(ci.pp)}${venueOnly ? `；${venueOnly}只付場地 ${money(ci.pv)}` : ""}\n` : `這堂教練請假，只收場地費\n👉 每人 ${money(ci.pv)}\n`) +
-            (treasurerOf() ? `轉帳請提前轉給${tr}${info}，現金當天交。\n` : "") +
+            (treasurerOf() ? `轉帳請提前轉給${tr}${info}，付現當天交。\n` : "") +
             (unpaid.length ? `還沒付：${unpaid.join("、")}，麻煩大家囉，謝謝！` : `大家都付清了，謝謝！`);
         } else if(act === "copy-season"){
           text = seasonReport();
