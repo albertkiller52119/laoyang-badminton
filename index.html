@@ -260,8 +260,9 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:.88rem;font-weight:70
 .me-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .me-cell{border-radius:10px;padding:10px 8px;background:var(--accent-soft);display:grid;gap:2px;text-align:center;align-content:start}
 .me-cell span{font-size:.86rem;font-weight:700;color:var(--muted)}
-.me-cell b{font-size:min(1.4rem,6.6vw);white-space:nowrap;font-weight:900;color:var(--accent);line-height:1.25}
-.me-cell small{font-size:.84rem;color:var(--muted);line-height:1.4}
+.me-cell b{font-size:min(1.25rem,6vw);white-space:nowrap;font-weight:900;color:var(--accent);line-height:1.25}
+.me-cell small{font-size:.8rem;color:var(--muted);line-height:1.5;text-align:left;margin-top:2px}
+.me-cell b.me-txt{font-size:1.05rem;white-space:normal}   /* 「都付清了」這類文字不用像金額那麼大 */
 .me-cell.ok{background:var(--ok-bg)} .me-cell.ok b{color:var(--ok)}
 .me-cell.bad{background:var(--bad-bg)} .me-cell.bad b{color:var(--bad)}
 .me-cell.mute{background:var(--surface-2)} .me-cell.mute b{color:var(--fg);font-size:1.05rem}
@@ -967,8 +968,8 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return `<div class="me">
       <div class="me-top"><span class="me-hi">${esc(m.name.length >= 3 ? m.name.slice(1) : m.name)}，這是你的帳單</span><button class="link" data-act="me-change">不是我</button></div>
       <div class="me-grid">
-        <div class="me-cell ${next.cls}"><span>${md(nd)} 這堂</span><b>${next.big}</b><small>${next.note}</small></div>
-        <div class="me-cell ${owed.length ? "bad" : "ok"}"><span>之前的課</span><b>${owed.length ? money(total) : "都付清了 ✓"}</b>${owed.length ? `<small>還沒付 ${owed.length} 堂：${owed.map(md).join("、")}</small>` : ""}</div>
+        <div class="me-cell ${next.cls}"><span>${md(nd)} 這堂</span><b${String(next.big).includes("NT$") ? "" : " class=\"me-txt\""}>${next.big}</b><small>${next.note}</small></div>
+        <div class="me-cell ${owed.length ? "bad" : "ok"}"><span>之前的課</span><b${owed.length ? "" : " class=\"me-txt\""}>${owed.length ? money(total) : "都付清了 ✓"}</b>${owed.length ? `<small>還沒付 ${owed.length} 堂：${owed.map(md).join("、")}</small>` : ""}</div>
       </div>
       ${(() => { const t = today(), x = SEASONS.find(z => z.dates.length && z.dates[0] <= t && z.to >= t);
         const ds = x ? heldDates(liveDates(x)) : pastClasses(sch).map(i => i.date).filter(d => statusOf(d) !== "paused");
