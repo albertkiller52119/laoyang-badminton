@@ -75,7 +75,7 @@ button{cursor:pointer}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--court);color:var(--court-ink)}
 .top .wrap{padding-block:14px 0;display:grid;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:40px;height:40px;flex:none}
+.mark{width:40px;height:40px;flex:none;border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 .top .wrap{transition:padding .2s,gap .2s}
 .top.shrunk .wrap{padding-top:6px;gap:4px}
 .top.shrunk .brand p{display:none}
@@ -92,14 +92,20 @@ main{padding-block:18px 48px;display:grid;grid-template-columns:minmax(0,1fr);ga
 .admin{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.92rem}
 .admin > span{align-self:center}
 .admin.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.install{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 4px 12px 14px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 10px rgba(10,74,95,.08)}
+.install[hidden]{display:none}
+.install img{border-radius:11px;flex:none;margin-top:2px}
+.it-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.it-b b{font-size:1rem}
+.it-b span{font-size:.9rem;color:var(--muted);line-height:1.65}
+.it-b .btn{align-self:flex-start;margin-top:8px;text-decoration:none}
+.it-share{width:1.15em;height:1.15em;vertical-align:-.2em;color:var(--accent)}
+.it-x{background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;min-width:44px;min-height:44px;margin-top:-8px;flex:none}
 .notice{margin-top:14px;padding:12px 14px;border-radius:var(--radius);background:var(--warn-bg);color:var(--warn);font-weight:500}
-
-.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nav{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.5rem;line-height:1;display:grid;place-items:center}
 .nav:disabled{opacity:.4;cursor:not-allowed}
 .picker{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;height:48px;border-radius:24px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:1.08rem;padding:0 12px}
 .picker input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.picker.static{cursor:default}
 .link{background:none;border:0;color:var(--accent);font-weight:700;padding:8px 6px;min-height:44px}
 
 .banner{padding:12px 14px;border-radius:var(--radius);font-weight:700;display:grid;gap:2px}
@@ -123,7 +129,7 @@ main{padding-block:18px 48px;display:grid;grid-template-columns:minmax(0,1fr);ga
 .lv-t td{padding:7px 10px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
 .lv-t td:first-child{white-space:normal;font-weight:700}
 .lv-t td small{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
-.lv-y{color:var(--bad);font-weight:700}.lv-n{color:var(--ok);font-weight:700}.lv-k{color:var(--warn);font-weight:700}
+.lv-y{color:var(--bad);font-weight:700}.lv-n{color:var(--ok);font-weight:700}
 .sp-box h3:first-child{margin-top:0}
 .rules ol.rule-list ul{margin-top:4px}
 .rb .rb-sec{display:grid;gap:6px;padding-top:12px}
@@ -141,35 +147,14 @@ main{padding-block:18px 48px;display:grid;grid-template-columns:minmax(0,1fr);ga
 .rb h5{margin:6px 0 0;font-size:.92rem;font-weight:800;color:var(--fg)}
 .rb h5 small{font-weight:600;color:var(--muted);font-size:.85rem;margin-left:4px}
 .rb .rb-p{margin:0;font-size:.95rem}
-.rb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.rb-t5{min-width:0;width:100%;font-size:.9rem}
-.rb-t5 th,.rb-t5 td{padding:5px 4px;white-space:nowrap}
-.rb-t5 th{font-size:.78rem}
-.rb-t5 td:nth-child(n+3),.rb-t5 th:nth-child(n+3){text-align:right}
-.rb-t5 td:not(:last-child){font-weight:400}
 
 .summary{display:flex;flex-wrap:nowrap;gap:6px}
-/* 繳費頁：這堂摘要卡 */
-.hero{background:linear-gradient(135deg,var(--accent) 0%,#0a4a5f 100%);color:#fff;border-radius:var(--radius);padding:16px 18px;display:grid;gap:10px;box-shadow:0 6px 18px rgba(10,74,95,.18)}
-.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:.95rem;opacity:.95}
-.hero-chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;font-size:.85rem;white-space:nowrap}
-.hero-main{display:flex;align-items:baseline;gap:8px}
-.hero-main b{font-size:2.4rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:#ffc933}
-.hero-main span{font-weight:700;opacity:.9}
-.hero-meta{font-size:.9rem;opacity:.92;line-height:1.5}
-.hero-prog{display:grid;gap:5px;font-size:.88rem;font-weight:700}
-.hero-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
-.hero-bar i{display:block;height:100%;border-radius:999px;background:#ffc933;transition:width .3s}
-.hero-note{font-size:.82rem;opacity:.85;border-top:1px dashed rgba(255,255,255,.3);padding-top:8px}
 /* 錢怎麼走：流向圖 */
 /* 規則收合 */
 details.rules > summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
 details.rules > summary::-webkit-details-marker{display:none}
 details.rules > summary::after{content:"點開看 ▾";font-size:.8rem;font-weight:700;color:var(--warn)}
 details.rules[open] > summary::after{content:"收起 ▴"}
-.deadline{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius);background:var(--surface);border:1px dashed var(--line);font-size:.92rem}
-.deadline b{color:var(--warn)}
-.deadline.past b{color:var(--muted)}
 /* 統計頁：對帳表 */
 .ledger td.ok{color:var(--ok)} .ledger td.bad{color:var(--bad)}
 .ledger small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-top:2px;white-space:nowrap}
@@ -180,7 +165,6 @@ details.rules[open] > summary::after{content:"收起 ▴"}
 .tablewrap table.ledger td:first-child{padding-left:12px}
 .tablewrap table.ledger td.num{font-size:.98rem;white-space:nowrap}
 .tablewrap table.ledger tbody tr:nth-child(even) td{background:var(--surface-2)}
-@media (prefers-reduced-motion: reduce){.hero-bar i{transition:none}}
 .stat{flex:1 1 0;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center}
 .stat b{display:block;font-size:1.15rem;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat span{display:block;font-size:.75rem;color:var(--muted);line-height:1.25}
@@ -201,19 +185,10 @@ details.rules[open] > summary::after{content:"收起 ▴"}
 .who b{font-size:1.12rem;font-weight:700}
 .tag{font-size:.75rem;font-weight:700;letter-spacing:.06em;padding:1px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
 .tag.role{background:var(--warn-bg);color:var(--warn)}
-.steps{margin:0;padding-left:1.4em;display:grid;gap:10px}
-.steps li{line-height:1.55}
-.steps li::marker{font-weight:900;color:var(--accent)}
 .sheet-alert{background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:var(--radius);padding:12px 14px;display:grid;gap:6px;font-size:.92rem;line-height:1.5}
 .sheet-alert .sa-h{color:var(--warn);font-size:1rem}
 .sheet-alert a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .rules a{color:var(--accent);font-weight:800}
-.sheet-hint a{color:var(--accent);font-weight:800}
-.sz-ed{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;margin-bottom:10px}
-.sz-ed-h{display:grid;gap:2px} .sz-ed-h span{font-size:.84rem;color:var(--muted)}
-.dchip{min-height:44px;min-width:58px;padding:6px 10px;border-radius:999px;border:2px solid var(--line);background:var(--surface-2);color:var(--muted);font-weight:800;text-decoration:line-through}
-.dchip[aria-pressed="true"]{background:var(--c-venue-bg);border-color:var(--c-venue);color:var(--c-venue);text-decoration:none}
-.dchip:disabled{opacity:.5}
 .calc.fund td small{display:block;font-size:.76rem;color:var(--muted);font-weight:400}
 .calc.fund td.ok{color:var(--ok);font-weight:800} .calc.fund td.bad{color:var(--bad);font-weight:800}
 .me-att{font-size:.9rem;padding:8px 10px;border-radius:10px;background:var(--accent-soft)}
@@ -241,12 +216,9 @@ details.rules[open] > summary::after{content:"收起 ▴"}
 .sz-rules[open] .rule-list{margin-top:8px}
 .sz-rules .rule-list{margin:0;font-size:.93rem;line-height:1.65}
 .stats-empty{text-align:center;margin:4px 0 14px}
-.fc{display:grid;margin-top:2px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.8rem;font-weight:700;color:var(--muted)}
-.legend i,.pill[data-cat]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:.05em;background:var(--cat)}
+.pill[data-cat]::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:.05em;background:var(--cat)}
 [data-cat="class"]{--cat:var(--accent)} [data-cat="venue"]{--cat:var(--c-venue)} [data-cat="coach"]{--cat:var(--c-coach)}
 .tablewrap th.c-class,.tablewrap th.c-venue,.tablewrap th.c-coach{box-shadow:inset 0 -3px 0 var(--cat)}
-.big-money{margin:0;font-size:1.8rem;font-weight:900;color:var(--warn);font-variant-numeric:tabular-nums}
 button.pill{border:0;cursor:pointer;font:inherit;font-size:.88rem;font-weight:700;min-height:44px;padding:8px 14px;white-space:normal;text-align:left;line-height:1.3}
 .sub{font-size:.88rem;color:var(--muted);flex-basis:100%}
 
@@ -274,11 +246,6 @@ button.pill{border:0;cursor:pointer;font:inherit;font-size:.88rem;font-weight:70
 .mini .ok{background:var(--ok-bg)} .mini .ok b{color:var(--ok)}
 .mini .warn{background:var(--warn-bg)} .mini .warn b{color:var(--warn)}
 .mini .bad{background:var(--bad-bg)} .mini .bad b{color:var(--bad)}
-.mini .zero b{color:var(--muted);opacity:.55}
-.paybar{border-radius:8px;padding:6px 8px;font-size:.88rem;display:grid;gap:6px;text-align:center}
-.paybar.ok{background:var(--ok-bg);color:var(--ok)}
-.paybar.bad{background:var(--bad-bg);color:var(--bad)}
-.paybar .chips{justify-content:center}
 .list.pair .actions{gap:8px}
 .list.pair .actions.stack{align-items:flex-start}
 
@@ -314,9 +281,6 @@ body{font-variant-numeric:tabular-nums}
 .att-t th:first-child{width:38%}
 .att-t .link{font-size:.8rem;padding:0;min-height:0}
 .sz-dates{margin:10px 0 0;font-size:.88rem;color:var(--muted);line-height:1.7}
-.next .nx-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.next .nx-h small{opacity:.8;font-size:.85rem}
-.next .nx-h b{font-size:1.35rem}
 .next .nx-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .next .nx-s div{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;display:grid;gap:2px}
 .next .nx-s span{font-size:.8rem;opacity:.85;display:flex;gap:5px;align-items:center}
@@ -339,8 +303,6 @@ body{font-variant-numeric:tabular-nums}
 .list .row .actions .btn.small{white-space:nowrap}
 .list.pair .row .actions:not(.stack){flex-direction:row;flex-wrap:wrap;gap:6px}
 .list.pair .row .actions .btn.small{padding:6px 14px;min-height:36px}
-.rule-list .rl-hl{display:inline-block;margin-left:4px;padding:0 6px;border-radius:6px;background:var(--surface-2,#eef3f5);font-weight:700}
-.vn-t td.num,.vn-t th.num{text-align:right}
 .next .nx-warn{padding:8px 12px;border-radius:12px;background:#fff3cd;color:#7a5200;font-size:.92rem;font-weight:700;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .next.off{background:var(--surface-2,#eef3f5);color:var(--fg)}
 .fold{margin:10px 0}
@@ -352,16 +314,13 @@ body{font-variant-numeric:tabular-nums}
 .po-step{display:flex;align-items:center;gap:8px;margin:14px 0 2px;color:var(--muted)}
 .po-step b{font-size:.92rem}
 .po-no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--court);color:var(--court-ink);font-size:.8rem;font-weight:800}
-.po-note.left{text-align:left;margin:4px 0 0}
 .payout h2{margin:0}
-.po-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line,#e3e8ee)}
 .po-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,#e3e8ee)}
 .po-what{display:flex;flex-direction:column;gap:2px;min-width:0}
 .po-what b{font-size:1.02rem}
 .po-what small{color:var(--muted,#6b7785);font-size:.85rem}
 .po-what b .po-no{margin-right:8px;vertical-align:.1em}
 .po-what b:has(.po-no) + small{padding-left:30px}
-.po-gap{height:6px}
 .po-foot{gap:10px;flex-wrap:wrap}
 .po-foot .muted{font-weight:500;font-size:.85rem}
 details.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px}
@@ -398,7 +357,6 @@ details.sec[open]>summary::after{content:"▴"}
 .next .picker .pk-d i{font-style:normal;font-size:.72em;opacity:.85}
 .btn.block{width:100%;justify-content:center}
 .nx-who p,.sz-dates,.po-what small{word-break:keep-all;overflow-wrap:anywhere}
-.po-note{color:var(--muted,#6b7785);font-size:.85rem;text-align:right}
 .pill.ok{background:var(--ok-bg);color:var(--ok)}
 .pill.bad{background:var(--bad-bg);color:var(--bad)}
 .pill.warn{background:var(--warn-bg);color:var(--warn)}
@@ -416,20 +374,15 @@ h3{margin:4px 0 0;font-size:.95rem;color:var(--muted);font-weight:700;letter-spa
 h4{margin:0;font-size:.95rem;font-weight:800}
 .rules summary b,.rules > b{font-size:1.05rem;letter-spacing:.02em}
 .fold>summary{font-size:.95rem;letter-spacing:.04em}
-.roster{display:grid;gap:12px}
-.roster p{margin:4px 0 0;line-height:1.7}
 .foot{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px 32px;color:var(--muted);font-size:.88rem}
 .foot .link{font-size:.88rem}
 .login-bottom{margin-top:8px;margin-bottom:32px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
 .dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .date{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2);display:grid;gap:4px;justify-items:start}
 .date b{font-size:1.02rem;font-variant-numeric:tabular-nums}
 .empty{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);padding:28px 18px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--fg);font-size:1.1rem;margin-bottom:4px}
 .muted{color:var(--muted);font-size:.9rem;margin:0}
-.notes{margin:0;padding-left:1.2em;color:var(--muted);font-size:.92rem;display:grid;gap:4px}
-.notes strong{color:var(--fg)}
 
 .calc{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .calc td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:baseline}
@@ -437,7 +390,6 @@ h4{margin:0;font-size:.95rem;font-weight:800}
 .calc td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 .calc small{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-top:2px}
 .calc tr.total td{font-weight:900;font-size:1.08rem;color:var(--fg)}
-.calc tr.big td{font-size:1.25rem;color:var(--accent);border-bottom:0}
 
 .tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
 .tablewrap table{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
@@ -461,12 +413,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="var(--court-2)"/>
-        <path d="M12 9 L20 24 L28 9 Z" fill="var(--court-ink)" opacity=".9"/>
-        <path d="M16 9 L20 24 M24 9 L20 24" stroke="var(--court-2)" stroke-width="1.2"/>
-        <circle cx="20" cy="28" r="5" fill="var(--shuttle)"/>
-      </svg>
+      <img class="mark" src="icon-180.png" alt="" width="40" height="40">
       <div>
         <h1 id="groupName">老楊輪羽班</h1>
         <p id="groupSub">輪椅羽球點名簿</p>
@@ -480,7 +427,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     </nav>
   </div>
 </header>
-<div class="wrap"><div id="adminBar" hidden></div><div id="notice" class="notice" hidden></div></div>
+<div class="wrap"><div id="adminBar" hidden></div><div id="notice" class="notice" hidden></div><div id="installTip" class="install" role="region" aria-label="加到主畫面" hidden></div></div>
 <main id="app" class="wrap">
   <div class="empty"><b>名單載入中…</b>馬上好～</div>
 </main>
@@ -490,8 +437,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 
 <script>
 (function(){
-  const CLASSES = ["WH1","WH2","SL3","SL4","SU5","SH6","未分級"];
-  const METHODS = ["現金","LINE Pay"];
   const ST = {present:"出席", leave:"請假", absent:"缺席", practice:"只打球", late:"臨時請假"};
   const DEF = { group:"老楊輪羽班", location:"", time:"每週六 14:00–17:00", start:"2026-12-12",
     coachHours:2, coachRate:1000, venueHours:3, venueRate:300, venueRate2:500, bigMin:5,
@@ -542,7 +487,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   // 格子裡的付款日期（12/10、2026/12/10、12月10日），回傳 "YYYY-MM-DD" 或 "MM-DD"；沒有就回傳 ""
   const cellDate = v => { const s = String(v || "").trim(); let m = s.match(/(?:(\d{4})\s*[\/\-.年]\s*)?(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*日?/);
     if(!m || +m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[3] > 31) return ""; return (m[1] ? m[1] + "-" : "") + pad(m[2]) + "-" + pad(m[3]); };
-  const cdLabel = s => { const p = s.split("-"); return `${+p[p.length - 2]}/${+p[p.length - 1]}`; };
   // 沒寫年份的日期，用參考日期補年份（付款月份比參考月份大，就是前一年）
   const fullDate = (v, ref) => { if(!v || v.length > 5) return v || ""; const y = +ref.slice(0, 4), m = +v.slice(0, 2); return `${m > +ref.slice(5, 7) + 1 ? y - 1 : y}-${v}`; };
   function parseSheet(text){
@@ -575,28 +519,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     });
     return { dates, names: names.map(x => x[1]) };
   }
-  // 「場地費」工作表：每週每人的場地費；沒有日期、名字格有數字的那一列是一期（一次預訂）的合計＝每人預繳金額
-  const VENUE_CSV = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent("場地費")}`;
-  const VENUE_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit`;
-  function parseVenue(text){
-    const rows = parseCsv(text || ""), hi = rows.findIndex(r => r.some(x => x.trim() === "日期"));
-    if(hi < 0) return null;
-    const h = rows[hi].map(x => x.trim()), di = h.indexOf("日期");
-    const names = []; for(let c = di + 1; c < h.length && h[c]; c++) names.push([c, h[c]]);
-    const n = v => parseInt(String(v || "").replace(/[,，\s]/g, ""), 10);
-    const periods = []; let ds = [];
-    rows.slice(hi + 1).forEach(r => {
-      const m = (r[di] || "").trim().match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
-      if(m){ ds.push(`${m[1]}-${pad(m[2])}-${pad(m[3])}`); return; }
-      // 合計列下面一列：每人預繳的日期
-      const paid = {}; names.forEach(([c, nm]) => { const v = cellDate(r[c]); if(v) paid[nm] = v; });
-      if(Object.keys(paid).length && periods.length){ Object.assign(periods[periods.length - 1].paid, paid); return; }
-      const per = {}; names.forEach(([c, nm]) => { const v = n(r[c]); if(v > 0) per[nm] = v; });
-      if(ds.length && Object.keys(per).length){ periods.push({ from: ds[0], to: ds[ds.length - 1], dates: ds.slice(), per, paid: {}, total: Object.values(per).reduce((a, b) => a + b, 0) }); ds = []; }
-    });
-    return { periods };
-  }
-  const venuePeriod = d => (S.venue && S.venue.periods.find(p => d >= p.from && d <= p.to)) || null;
   const syncAgo = () => { if(!S.sheetAt) return ""; const m = Math.floor((Date.now() - S.sheetAt) / 60000); return m < 1 ? "・剛剛更新" : `・${m} 分鐘前更新`; };
   const sheetDay = d => (S.sheet && S.sheet.dates[d]) || null;
   const memberByName = n => players().find(m => m.name === n) || null;
@@ -607,7 +529,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     x.leave.forEach(n => out.push(d + "|" + n)); (x.late || []).forEach(n => out.push(d + "|" + LATE + n)); (x.practice || []).forEach(n => out.push(d + "|" + PRAC + n)); if(x.stop) out.push(d + "|" + STOP); if(x.coachOff) out.push(d + "|" + COFF); }); return out.sort(); };
   // 試算表一更新，網頁就自動跟著改（Set 快取，資料一換就重算）
   let okCache = null, okSrc;
-  const okSet = () => { if(S.sheet !== okSrc){ okSrc = S.sheet; okCache = new Set(sheetLeaveKeys()); } return okCache; };
+  const okSet = () => { if(S.sheet !== okSrc){ okSrc = S.sheet; okCache = new Set(sheetLeaveKeys()); } return okCache || new Set(); };   // 試算表還沒載入時先當作沒有請假
   // 試算表標「停課」但有人登記「不訓」：不上教練課，場地照訂，來自主練習的人分攤場地費
   const rentedSeason = d => { const x = seasonOf(d); return !!x && d >= SEASON_FROM && x.dates.includes(d); };
   const stopPlay = d => rentedSeason(d) || !!(sheetDay(d) && sheetDay(d).practice.length);
@@ -698,7 +620,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     members:[], att:{}, pay:{}, settings:{...DEF},
     loaded:{members:false, settings:false},
     online:false, pw:"", canWrite:false, loginOpen:false,
-    payOpen:null, payConfirm:null, editId:null, delConfirm:null,
+    editId:null, delConfirm:null,
     draft:{}, fund:{ items:[] }, remember:false
   };
 
@@ -720,7 +642,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   // 排序：依姓名筆畫由少到多
   let strokeSort;
   try { strokeSort = new Intl.Collator("zh-Hant-TW-u-co-stroke"); } catch(_) { strokeSort = new Intl.Collator("zh-Hant-TW"); }
-  const classRank = c => { const i = CLASSES.indexOf(c || "未分級"); return i < 0 ? CLASSES.length : i; };
   const byClassThenStroke = (a, b) => strokeSort.compare(a.name || "", b.name || "");
   const active = () => S.members.filter(m => m.active !== false);
   const players = () => active().filter(m => m.role !== "coach");
@@ -742,23 +663,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   const paidTo = () => "";   // 訂好場地不等於付了：付館方一堂一堂記（網頁按鈕或試算表「給場費」欄）
   const prepaid = d => !!d && !!paidTo() && d >= FIRST_DAY && d <= paidTo() && !offReason(d);
   const seasonPaid = x => x.paid || (VENUE_PREPAID_TO && x.from >= FIRST_DAY && x.to <= VENUE_PREPAID_TO ? { date: "", method: "已先付清" } : null);
-  const prepaidDates = () => [...Object.keys(COURT_FIX).filter(d => d < SEASON_FROM), ...SEASONS.filter(x => seasonPaid(x) && !x.paid).flatMap(liveDates)].filter(prepaid).sort();
-  const prepaidSum = ds => ds.reduce((a, d) => a + fees(8, d).venue, 0);
-  // 例：12 月 3 堂 NT$3,300＋1～3 月季租 11 堂 NT$16,500＝NT$19,800
-  const prepaidLine = () => {
-    const pd = prepaidDates(); if(!pd.length) return "";
-    const mo = d => +d.slice(5, 7), span = ds => mo(ds[0]) === mo(ds[ds.length - 1]) ? `${mo(ds[0])} 月` : `${mo(ds[0])}～${mo(ds[ds.length - 1])} 月`;
-    const pre = pd.filter(d => d < SEASON_FROM), sea = pd.filter(d => d >= SEASON_FROM);
-    const part = (ds, k) => ds.length ? `${span(ds)}${k} ${ds.length} 堂 ${money(prepaidSum(ds))}` : "";
-    const parts = [part(pre, ""), part(sea, "季租")].filter(Boolean);
-    return parts.length > 1 ? `${parts.join("＋")}＝<b>${money(prepaidSum(pd))}</b>` : `${parts[0]}`;
-  };
-  // 季租開始前照原規則（人數決定 1 面或 2 面）
-  const preSeason = () => today() < SEASON_FROM;
-  const preItem = extra => { const st = S.settings, ks = Object.keys(COURT_FIX).filter(d => d < SEASON_FROM).sort();
-    const two = ks.filter(d => COURT_FIX[d] === 2), one = ks.filter(d => COURT_FIX[d] === 1), off = Object.keys(OFF_DATES).filter(d => d >= S.settings.start && d < SEASON_FROM).sort();
-    const parts = [off.map(d => `${md(d)} ${OFF_DATES[d]}，取消`).join("；"), [[two, 2, st.venueRate2], [one, 1, st.venueRate]].filter(x => x[0].length).sort((p, q) => p[0][0] < q[0][0] ? -1 : 1).map(([ds, k, r]) => `${ds.map(md).join("、")} 開 ${k} 面（${money(r)}／時）`).join("；")].filter(Boolean);
-    return `<li><strong>${md(S.settings.start)}～${md(shiftDate(SEASON_FROM, -1))}（季租前）：</strong>${parts.join("；")}。${extra || ""}</li>`; };
   // 點名頁：請假規則
   // 下一個請假截止日（每月 15 日，統計下個月）
   const nextDeadline = () => { const t = today(), [y, m, dd] = t.split("-").map(Number); const ny = dd > 15 ? (m === 12 ? y + 1 : y) : y, nm = dd > 15 ? (m === 12 ? 1 : m + 1) : m; return { d: `${ny}-${pad(nm)}-15`, for: nm === 12 ? 1 : nm + 1 }; };
@@ -766,19 +670,17 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const y = `<span class="lv-y">要付</span>`, n = `<span class="lv-n">不用</span>`;
     return `<div class="rules">
     <b>請假規則</b>
-    <p class="lv-top">下個月要請假，請在 <strong>每月 15 日前</strong>到 LINE 群組說一聲，${bk}才好訂場地。</p>
+    <p class="lv-top">下個月要請假，<strong>15 日前</strong>在 LINE 群組說一聲，${bk}才好訂場地。</p>
     <p class="lv-chip">下次截止 ${mdw(nx.d)}${BOOKED_TO ? `<span>場地訂到 ${md(BOOKED_TO)}</span>` : ""}</p>
     <table class="lv-t"><thead><tr><th></th><th>場地費</th><th>教練費</th></tr></thead><tbody>
-      <tr><td>15 日前請假</td><td>${n}</td><td>${n}</td></tr>
-      <tr><td>臨時請假<small>試算表寫「臨假」</small></td><td>${y}</td><td>${n}</td></tr>
-      <tr><td>只打球<small>不上課，試算表寫「不訓」</small></td><td>${y}</td><td>${n}</td></tr>
-      <tr><td>沒請假缺席</td><td>${y}</td><td>${y}</td></tr>
+      <tr><td>15 日前請假<small>填「請假」</small></td><td>${n}</td><td>${n}</td></tr>
+      <tr><td>臨時請假<small>填「臨假」</small></td><td>${y}</td><td>${n}</td></tr>
+      <tr><td>只打球<small>填「不訓」</small></td><td>${y}</td><td>${n}</td></tr>
+      <tr><td>沒請假沒來</td><td>${y}</td><td>${y}</td></tr>
     </tbody></table>
-    <p class="muted">上課少於 4 人，大家討論要不要停課。請假、繳費都記在試算表「<a href="${SHEET_URL}" target="_blank" rel="noopener">請假_收費記錄</a>」，網頁會自動同步。</p>
+    <p class="muted">上課少於 4 人就討論要不要停課。請假、付款都記在<a href="${SHEET_URL}" target="_blank" rel="noopener">試算表</a>，網頁會自動同步。</p>
     ${S.canWrite && sheetUnknown().length ? `<p class="muted"><b class="bad">試算表有對不到的名字：${esc(sheetUnknown().join("、"))}</b>（名字要和隊友名單一樣）</p>` : ""}
   </div>`; };
-  // 管理員：場租合約重點
-  const contractBox = () => `<h3>${ic("sheet")}場租合約重點</h3>${contractList()}`;
   const contractList = () => `<ul class="rule-list">
         <li><strong>停場：</strong>每季最多 2 次，要 7 天前告訴館方（颱風除外）；場租下季扣除，不續租就退費。</li>
         <li><strong>館方活動：</strong>館方要改期或暫停，場租下季退。</li>
@@ -807,30 +709,28 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const sec = (icon, title, body) => `<div class="rb-sec"><h4>${ic(icon)}${title}</h4>${body}</div>`;
     const all = players().length, ks = []; for(let k = all; k >= 3 && ks.length < 6; k--) ks.push(k);
     const vOf = k => (k >= BIG_MIN ? v2 : v1);
-    // 一、怎麼付
-    const fee = sec("coin", "費用怎麼付？", `<ul>
-      <li><strong>每堂付給${tr}：</strong>場地費＋教練費一起付。轉帳請提前，付現金當天交。</li>
-      <li><strong>場地費：</strong>當週下場的人照面數平分，臨時請假、只打球也要付。</li>
-      <li><strong>教練費：</strong>每堂 ${money(coach)}，當天上課的人平分。</li>
-    </ul>`);
-    // 二、場地和每人金額
-    const table = sec("court", "每人大概多少？", `<p class="rb-p">${BIG_MIN - 1} 人以下訂 1 面（${money(v1)}），${BIG_MIN} 人以上訂 2 面（${money(v2)}），每堂 ${s.venueHours} 小時。</p>
+    // 一、每人多少、怎麼付
+    const table = sec("coin", "每人付多少？", `<ul>
+      <li><strong>場地費：</strong>${BIG_MIN - 1} 人以下訂 1 面（${money(v1)}），${BIG_MIN} 人以上訂 2 面（${money(v2)}），當週下場的人平分。</li>
+      <li><strong>教練費：</strong>每堂 ${money(coach)}，上課的人平分。</li>
+      <li><strong>怎麼付：</strong>兩筆一起付給${tr}，轉帳請提前，現金當天交。</li>
+    </ul>
     ${ks.length ? `<table class="rb-t rb-fee"><thead><tr><th>上課</th><th>場地</th><th>每人</th></tr></thead><tbody>${ks.map(k => { const t = Math.ceil((vOf(k) + coach) / k), a = Math.ceil(vOf(k) / k), b = t - a; return `<tr><td>${k} 人</td><td>${k >= BIG_MIN ? 2 : 1} 面</td><td>${money(t)}<small>場地 ${a}＋教練 ${b}</small></td></tr>`; }).join("")}</tbody></table>
     <p class="rb-p">零頭進位到整數元，多的存班費。人越少分攤越多，要請假記得 15 日前說喔！</p>` : ""}`);
-    // 三、分工
+    // 二、分工
     const who = sec("people", "誰負責什麼？", `<ul>
       <li><strong>${bk}：</strong>每月 15 日照出席向場館訂場地。</li>
       ${kpName() && kpName() !== tr ? `<li><strong>${kpName()}：</strong>管帳，維護試算表、算每人費用。</li>
       <li><strong>${tr}：</strong>收錢、記誰付了，再付館方和${cn}。</li>` : `<li><strong>${tr}：</strong>維護試算表、算每人費用，收場地費和教練費，付館方和${cn}。</li>`}
     </ul>`);
-    // 四、羽球
+    // 三、羽球
     const ball = sec("sheet", "羽球怎麼買？", `<ul>
-      <li>教練費不含球。練習用教練提供的舊球，新球向許教練買耐打的無牌球，每桶 NT$650。</li>
-      <li>用多少買多少，大家平分，不另外收公積金。新球先給單、雙打練習，退役再當練習球；舊球壞了，看球箱剩多少補 1～2 桶。</li>
+      <li>教練費不含球。練習用教練的舊球；新球向許教練買耐打的無牌球，每桶 NT$650，用多少買多少、大家平分，不另收公積金。</li>
+      <li>新球先給單、雙打用，退役再當練習球；舊球壞了，看球箱剩多少補 1～2 桶。</li>
     </ul>`);
     return `<details class="rules rb">
-    <summary><b>團練規範和收費</b></summary>
-    ${fee}${table}${who}${ball}
+    <summary><b>收費和分工</b></summary>
+    ${table}${who}${ball}
   </details>`;
   };
 
@@ -917,12 +817,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       .filter(i => classInfo(i.date).payers.includes(m.id) && !paidRec(i.date, m.id) && !selfSettled(m, i.date))
       .map(i => i.date);
   }
-  // 財務還沒付給教練的課
-  const coachOwed = sch => pastClasses(sch).map(i => ({ d: i.date, fl: flowOf(i.date) })).filter(x => x.fl.ci.n && x.fl.coach > 0 && !x.fl.coachPaid);
-  // 「記下已付款」的小按鈕組：選付款方式＋記下；已付就顯示紀錄和取消
-  const paidControl = (done, d, kind, draftKey, label) => !S.canWrite ? "" : done
-    ? `<br><span class="pill ok">已付款・${esc(done.method||"")}・${esc(md(done.date||today()))}</span>${S.canWrite ? ` <button class="link" data-act="${kind}-undo" data-date="${d}">取消紀錄</button>` : ""}`
-    : (S.canWrite ? `<div class="actions" style="margin-top:6px">${METHODS.map(x => `<button class="btn small${x === (S.draft[draftKey] || "LINE Pay") ? " primary" : ""}" data-act="${kind}-method" data-v="${x}">${x}</button>`).join("")}<button class="btn small" data-act="${kind}-save" data-date="${d}">${label}</button></div>` : `<br><span class="pill bad">還沒付</span>`);
   // n：分攤場地費的人數（不給就用全部隊友）；4 人以下訂 1 面、5 人以上訂 2 面
   // 面數優先順序：試算表「面數」欄 → 管理員指定 → 照人數（訂兩面最後只租到一面，改試算表就好）
   const BIG_MIN = 5;
@@ -939,7 +833,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const pp = n ? Math.ceil(session / n) : 0;
     return { coach, venue, session, n, pp, two, ruleTwo, courtSrc: sc ? "sheet" : fix ? "admin" : "rule", rate, season, coachOff: cOff, exact: n ? session % n === 0 : true };
   }
-  const courtLabel = f => `${f.two ? 2 : 1} 面場地` + (f.coachOff ? "，沒有教練課，只收場地費" : "");
   // ---------- writes: one at a time per document ----------
   const queues = {};
   // 修改先暫存，按「確認儲存」才一次寫進雲端
@@ -964,7 +857,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   }
   function discard(){
     staged.clear(); changes = 0; renderSaveBar();
-    S.editId = null; S.payOpen = null; S.payConfirm = null;
+    S.editId = null;
     load(); toast("已放棄修改，恢復成雲端的資料");
   }
   const saveBar = document.getElementById("saveBar");
@@ -1045,8 +938,8 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   function meCard(sch){
     const ps = players(); if(!ps.length) return "";
     const id = getMe(), m = ps.find(x => x.id === id);
-    if(!m || S.meEdit) return `<div class="me"><label class="field"><span>選你的名字，看自己的帳單</span><select id="mePick"><option value="">－ 選自己的名字 －</option>${ps.slice().sort(byClassThenStroke).map(x => `<option value="${x.id}"${x.id === id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>${m ? `<div><button class="link" data-act="me-cancel">取消</button></div>` : ""}</div>`;
-    const nd = S.date || nextClassDate(sch), ci = classInfo(nd), rec = ((S.att[nd] || {}).records || {})[m.id], tr0 = esc(trName()), how = `轉帳請提前轉給${tr0}，付現金當天交給${tr0}${S.settings.payInfo ? "・" + esc(S.settings.payInfo) : ""}`;
+    if(!m || S.meEdit) return `<div class="me"><label class="field"><span>看自己的帳單</span><select id="mePick"><option value="">－ 選你的名字 －</option>${ps.slice().sort(byClassThenStroke).map(x => `<option value="${x.id}"${x.id === id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>${m ? `<div><button class="link" data-act="me-cancel">取消</button></div>` : ""}</div>`;
+    const nd = S.date || nextClassDate(sch), ci = classInfo(nd), rec = ((S.att[nd] || {}).records || {})[m.id], tr0 = esc(trName()), how = `轉帳請提前，現金當天交給${tr0}${S.settings.payInfo ? "・" + esc(S.settings.payInfo) : ""}`;
     let next;
     if(nd < S.settings.start) next = { cls: "mute", big: "還沒開課", note: `第一堂 ${md(S.settings.start)}` };
     else if(offReason(nd) || seasonOff(nd) || ci.st === "paused") next = { cls: "mute", big: "停課", note: "這週不用付" };
@@ -1055,7 +948,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     else if(paidRec(nd, m.id)) next = { cls: "ok", big: "✓ 已付", note: money(oweAmount(m, nd)) };
     else if(rec === "late") next = { cls: "", big: money(ci.pv), note: `臨時請假：場地費照付，教練費不用付・${how}` };
     else if(rec === "practice") next = { cls: "", big: money(ci.pv), note: `只打球：只付場地費・${how}` };
-    else next = { cls: "", big: money(oweAmount(m, nd)), note: `${ci.pc ? `場地 ${money(ci.pv)}＋教練 ${money(ci.pc)}` : "教練請假，只收場地費"}・${how}` };
+    else next = { cls: "", big: money(oweAmount(m, nd)), note: `${ci.pc ? `場地 ${ci.pv}＋教練 ${ci.pc}` : "教練請假，只收場地費"}・${how}` };
     const owed = owedBy(m, sch).filter(d => d !== nd), total = owed.reduce((a, d) => a + oweAmount(m, d), 0);
     
     return `<div class="me">
@@ -1080,8 +973,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <button data-act="mode" data-v="single" aria-pressed="${cur==="single"}"${dis()}>其他人照上</button>
     </div></div>`;
 
-  // 操作說明只給管理員看，一般人只看資訊
-  const adminHint = text => S.canWrite ? text : "";
   const adminHintP = text => S.canWrite ? `<p class="muted">${text}</p>` : "";
 
   // 這堂：日期切換＋人數、每人、場地＋請假名單、截止日（點名、繳費共用一張）
@@ -1103,16 +994,16 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(ci.st === "paused") return box("off", msg(`停課：${esc(lv.join("、"))} 請假，這週不上課、不收費`), modeSwitch("paused"));
     const dl = leaveDeadline(d);
     const foot = [
-      d >= t ? t > dl ? `${md(dl)} 已截止，現在請假算臨時請假` : `${mdw(dl)} 前可以請假` : "",
+      d >= t ? t > dl ? `已過 ${md(dl)} 截止，現在請假算臨假` : `${mdw(dl)} 前可請假` : "",
       d >= t && BOOKED_TO && d > BOOKED_TO ? "場地還沒訂" : "",
       f.coachOff ? coachOffText(d) : ""].filter(Boolean).join("・");
     const rec = (S.att[d] && S.att[d].records) || {}, on = active().filter(m => ci.ids.includes(m.id));
     const nm = a => a.map(m => esc(m.name)).join("、");
     const pracL = on.filter(m => rec[m.id] === "practice"), lateL = on.filter(m => rec[m.id] === "late");
     const goL = on.filter(m => !["absent", "practice", "late"].includes(rec[m.id])), leaveL = active().filter(m => rec[m.id] === "leave"), absentL = on.filter(m => rec[m.id] === "absent");
-    const pracLine = (lateL.length ? `<div class="nx-pr"><b>臨時請假</b><span>${nm(lateL)}：場地費照付 ${money(ci.pv)}，教練費不用付</span></div>` : "")
-      + (pracL.length ? `<div class="nx-pr"><b>只打球</b><span>${nm(pracL)}：不上教練課，只付場地費 ${money(ci.pv)}</span></div>` : "");
-    const fewLine = few(d, ci) && d >= t ? `<div class="nx-warn">上課只有 ${ci.n} 人（只打球、臨時請假不算），少於 4 人，請大家討論要不要停課</div>` : "";
+    const pracLine = (lateL.length ? `<div class="nx-pr"><b>臨時請假</b><span>${nm(lateL)}・只付場地費 ${money(ci.pv)}</span></div>` : "")
+      + (pracL.length ? `<div class="nx-pr"><b>只打球</b><span>${nm(pracL)}・只付場地費 ${money(ci.pv)}</span></div>` : "");
+    const fewLine = few(d, ci) && d >= t ? `<div class="nx-warn">上課只有 ${ci.n} 人（不含只打球、臨假），少於 4 人，大家討論一下要不要停課</div>` : "";
     const who = where === "checkin" && !(S.canWrite && d <= t) ? `<div class="nx-who">
         <p><b>${d <= t ? "出席" : f.coachOff ? "下場" : "上課"}</b>${nm(goL) || "－"}</p>
         ${leaveL.length ? `<p><b>請假</b>${nm(leaveL)}</p>` : ""}
@@ -1123,7 +1014,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return box("", `<div class="nx-s">
         <div><span>${ic("people")}${f.coachOff ? "下場" : "上課"}</span><b>${ci.n} 人</b></div>
         <div><span>${ic("coin")}每人</span><b>${money(ci.pp).replace("NT$", '<i class="cur">NT$</i>')}</b><small>${ci.pc ? `<i>場地 ${ci.pv}</i><i>教練 ${ci.pc}</i>` : "只收場地費"}</small></div>
-        <div><span>${ic("court")}場地</span><b>${f.two ? 2 : 1} 面</b><small>${f.two !== f.ruleTwo ? (f.two ? "多租 1 面・" : "只租到 1 面・") : ""}${ci.n + ci.k} 人分攤</small></div>
+        <div><span>${ic("court")}場地</span><b>${f.two ? 2 : 1} 面</b><small>${f.two !== f.ruleTwo ? (f.two ? "多租 1 面・" : "只租到 1 面・") : ""}${ci.k ? `${ci.n + ci.k} 人分攤` : `${S.settings.venueHours} 小時`}</small></div>
       </div>
       ${fewLine}${pracLine}${who}
       <div class="nx-f">${ic("clock")}<span>${foot}</span></div>`, (ci.st === "single" ? modeSwitch("single") : "") + szCancel);
@@ -1182,8 +1073,8 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       h += `
         ${unpaid.length || !mustPay.length ? "" : `<div class="banner ok">✓ 大家都已付，辛苦了！</div>`}
         ${fl.tr ? moneyCard(d, fl, paid.length, mustPay.length, S.canWrite || !mustPay.length ? "" : payList(key, listed, ci.pp, d, "pair")) : ""}
-        ${S.canWrite && who.length ? `<h3>隊友繳費・已付 ${paid.length}／${mustPay.length} 人</h3>
-        <p class="muted">點一下記已付，再點取消。試算表勾了收費日期、「已付款」或「臨假已付款」也會自動打勾。</p>${payList(key, listed, ci.pp, d, "pair")}${unpaid.length ? `<div class="actions"><button class="btn block" data-act="copy-class" data-date="${d}">複製收費訊息</button></div>` : ""}`
+        ${S.canWrite && who.length ? `<h3>記誰付了</h3>
+        <p class="muted">點一下記已付，再點一次取消；試算表填了收款日期或「已付款」也會自動打勾。</p>${payList(key, listed, ci.pp, d, "pair")}${unpaid.length ? `<div class="actions"><button class="btn block" data-act="copy-class" data-date="${d}">複製收費訊息</button></div>` : ""}`
           : fl.tr || !who.length ? "" : `<details class="fold"><summary>大家繳費狀況（已付 ${paid.length}／${mustPay.length} 人）</summary>${payList(key, listed, ci.pp, d, "pair")}</details>`}
         `;
     }
@@ -1203,7 +1094,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(!fl.tr) return "";
     const tr = esc(trName()), cn = esc(S.settings.coachNick || "教練"), s = S.settings;
     const num = x => Number(x).toLocaleString("en-US"), cf = fl.ci.f, pp = fl.ci.pp, n = fl.ci.n, lv = leaveCount(d);
-    const trIn = fl.ci.ids.includes(fl.tr.id);
     const got = fl.ci.total, out = fl.coach + fl.venue, left = got - out, due = (fl.coachPaid ? 0 : fl.coach) + (fl.venueDone ? 0 : fl.venue), bk = bkName() || "負責場地的人";
     const early = d > today();
     const st = (ok, kind, rec) => { const sea = kind === "spaid", yes = (sea ? "✓ 已匯款" : "✓ 已付") + (rec && rec.date ? " " + md(rec.date) : ""), no = sea ? "還沒匯款" : early ? "待付" : "還沒付", cls = ok ? "ok" : early && !sea ? "wait" : "bad"; return S.canWrite && !(rec && rec.sheet)
@@ -1293,7 +1183,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         </tr>`; }).join("")}</tbody>
       </table></div>
       <p class="muted">欠費＝上過的課還沒付的錢（場地＋教練）。沒請假就算出席。</p></div>`}
-      ${paused.length ? `<div class="card"><h2>哪幾週停課過</h2><ul class="list">${paused.map(i => `<li class="row"><div class="who"><b>${mdw(i.date)}</b><span class="sub">${i.off ? esc(i.off) : esc(leaversOf(i.date).join("、")) + " 請假"}</span></div></li>`).join("")}</ul></div>` : ""}
+      ${paused.length ? `<div class="card"><h2>停課紀錄</h2><ul class="list">${paused.map(i => `<li class="row"><div class="who"><b>${mdw(i.date)}</b><span class="sub">${i.off ? esc(i.off) : esc(leaversOf(i.date).join("、")) + " 請假"}</span></div></li>`).join("")}</ul></div>` : ""}
       ${seasonCard()}
       ${!held && !paused.length ? `<p class="muted stats-empty">還沒開始上課，第一堂上完後，這裡會開始統計出席和欠費。</p>` : ""}
       ${ledgerCard(sch)}
@@ -1302,45 +1192,12 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 
 
   // ---------- 季租日期編輯 ----------
-  const classDay = () => weekday(S.settings.start || SEASON_FROM);
-  function seasonWeeks(x){
-    const wd = classDay(), out = [];
-    let d = x.from; for(let g = 0; weekday(d) !== wd && g < 7; g++) d = shiftDate(d, 1);
-    for(let g = 0; d <= x.to && g < 60; d = shiftDate(d, 7), g++) out.push(d);
-    return out;
-  }
   const saveSpecial = () => write("settings/special", save("settings", "special", { off: { ...OFF_DATES }, courts: { ...COURT_FIX }, prepaidTo: VENUE_PREPAID_TO, bookedTo: BOOKED_TO }));
   const saveSeasons = () => write("settings/seasons", save("settings", "seasons", { list: JSON.parse(JSON.stringify(SEASONS)) }));
   function toggleSeasonDate(d){
     const x = seasonOf(d); if(!x) return false;
     x.dates = x.dates.includes(d) ? x.dates.filter(y => y !== d) : [...x.dates, d].sort();
     setSeasons(SEASONS); saveSeasons(); return true;
-  }
-  function seasonEditor(){
-    const t = today(), per = S.settings.venueHours * S.settings.venueRate2, num = v => Number(v).toLocaleString("en-US");
-    const last = SEASONS[SEASONS.length - 1];
-    const nf = last ? shiftDate(last.to, 1) : today();
-    const [ny, nm] = nf.split("-").map(Number);
-    const nt = fmtDate(new Date(ny, nm - 1 + 3, 0));
-    const v = (k, fb) => esc(S.draft[k] ?? fb);
-    return `<div class="card">
-      <h2>季租場地日期</h2>
-      <p class="muted">點日期切換：<b>深色</b>＝上課，<s>淡色</s>＝停課（場地退、不收費）。</p>
-      ${SEASONS.map((x, i) => `<div class="sz-ed">
-        <div class="sz-ed-h"><b>${esc(x.name)}</b><span>${x.dates.length ? `${md(x.dates[0])}～${md(x.dates[x.dates.length - 1])}` : `${md(x.from)}～${md(x.to)}`}・${x.dates.length} 堂 × ${num(per)}＝${money(x.dates.length * per)}</span></div>
-        <div class="chips">${seasonWeeks(x).map(d => `<button class="dchip" data-act="sz-date" data-date="${d}" aria-pressed="${x.dates.includes(d)}"${d < t ? " disabled" : ""}>${md(d)}</button>`).join("")}</div>
-        <div class="actions">${S.szDel === i
-          ? `<span class="muted">整季刪掉，這一季的日期都會不見，確定嗎？</span><button class="btn small danger" data-act="sz-del" data-i="${i}">確定刪除</button><button class="btn small" data-act="sz-del-ask" data-i="">先不要</button>`
-          : `<button class="link" data-act="sz-del-ask" data-i="${i}">刪除這一季</button>`}</div>
-      </div>`).join("") || `<p class="muted">還沒有季租，下面新增一季。</p>`}
-      <h3>新增一季</h3>
-      <div class="fields">
-        <label class="field"><span>名稱</span><input id="sz_name" placeholder="例如：2027 年 4～6 月" value="${v("sz_name", `${ny} 年 ${nm}～${nm + 2 > 12 ? nm + 2 - 12 : nm + 2} 月`)}"></label>
-        <label class="field"><span>從哪天</span><input id="sz_from" type="date" value="${v("sz_from", nf)}"></label>
-        <label class="field"><span>到哪天</span><input id="sz_to" type="date" value="${v("sz_to", nt)}"></label>
-      </div>
-      <div class="actions"><button class="btn" data-act="sz-add">新增這一季（先把每週${WD[classDay()]}都選上）</button></div>
-    </div>`;
   }
 
   // 特別日期：臨時停課、指定開幾面、場地費預付
@@ -1398,7 +1255,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         <label class="field"><span>金額</span><input id="fd_amt" type="number" inputmode="numeric" min="0" value="${v("fd_amt", "")}"></label>
       </div>
       <div class="actions"><button class="btn" data-act="fund-add">記下這一筆</button></div>` : ""}
-      <p class="muted">班費是進位多收的零頭；雜支可以記在這裡。</p>
+      <p class="muted">買球、雜支等收支記在這裡。</p>
     </div>`;
   }
 
@@ -1491,9 +1348,9 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         <tr><td>隊友應付給${tr}</td><td></td><td>${money(sum("due"))}</td></tr>
         <tr><td>已經收到</td><td></td><td>${money(sum("got"))}</td></tr>
         <tr><td>還沒收到</td><td></td><td>${money(sum("due") - sum("got"))}</td></tr>
-        <tr class="total"><td>班費<small>進位多收的零頭，已結清 ${settled.length} 堂</small></td><td></td><td>${money(settled.reduce((a, r) => a + r.extra, 0))}</td></tr>
+        <tr class="total"><td>班費<small>已結清 ${settled.length} 堂的零頭</small></td><td></td><td>${money(settled.reduce((a, r) => a + r.extra, 0))}</td></tr>
       </table>
-      <p class="muted">✓ 已付、紅字還沒付。「付館方」「付${cn}」都由${tr}付。班費＝進位的零頭，收付都完成才算。</p>
+      <p class="muted">✓ 已付，紅字還沒付；館方和${cn}都由${tr}付。一堂收付都完成，零頭才算進班費。</p>
       ${S.canWrite ? `<div class="actions"><button class="btn small" data-act="export-csv">匯出 Excel 備份</button></div>` : ""}
     `; }
   }
@@ -1560,7 +1417,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <p class="muted">場地費都填身障半價後的價格。</p>
       <h3>人員</h3>
       <div class="fields role-f">${pick("treasurer", "收錢")}${fld("trNick", "稱呼", "text", ' placeholder="例如：建民"')}${pick("keeper", "管帳")}${fld("keeperNick", "稱呼", "text", ' placeholder="例如：吉哥"')}${pick("manager", "管理員")}${fld("bookerNick", "訂場地", "text", ' placeholder="例如：芳玉"')}${fld("payInfo", "收款方式（大家看得到）", "full", ' placeholder="例如：轉帳或現金"')}</div>`;
-    return `<p class="muted">改了資料，下方會出現「確認儲存」，按了才會存進雲端。</p>
+    return `<p class="muted">改完記得按下方「確認儲存」，才會存進雲端。</p>
       ${sec("team", "隊友", team, `${on.length} 人上課${off.length ? `・${off.length} 人暫停` : ""}`)}
       ${sec("fee", "課程和費用", fee)}
       ${sec("season", "場地預訂和停課", specialEditor())}`;
@@ -1573,7 +1430,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   // ---------- events ----------
   document.querySelector(".tabs").addEventListener("click", e => {
     const b = e.target.closest("[data-tab]"); if(!b) return;
-    S.tab = b.dataset.tab; S.payOpen = S.payConfirm = S.editId = S.delConfirm = null; render(); window.scrollTo(0,0);
+    S.tab = b.dataset.tab; S.editId = S.delConfirm = null; render(); window.scrollTo(0,0);
   });
   app.addEventListener("input", e => { if(e.target.id) S.draft[e.target.id] = e.target.value; });
   app.addEventListener("change", e => {
@@ -1584,7 +1441,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(t.id === "datePick" && t.value){ S.date = clamp(t.value); render(); }
     else if(t.id) S.draft[t.id] = t.value;
     if(t.id && t.id.startsWith("set_")) applySettings();
-    if(t.id === "sp_pre"){ VENUE_PREPAID_TO = t.value || ""; saveSpecial(); delete S.draft.sp_pre; setTimeout(scheduleRender, 0); }
     if(t.id === "sp_book"){ BOOKED_TO = t.value || ""; saveSpecial(); delete S.draft.sp_book; setTimeout(scheduleRender, 0); }
   });
   // 設定欄位一改就暫存，按下方「確認儲存」才寫進雲端
@@ -1609,7 +1465,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       case "goto": S.tab = b.dataset.tab; render(); break;
       case "me-change": S.meEdit = true; render(); break;
       case "sheet-ok": setSeen(sheetLeaveKeys()); render(); break;
-      case "sz-date": case "sz-cancel": {
+      case "sz-cancel": {
         const d = b.dataset.date, x = seasonOf(d); if(!x) { toast("這天不在任何一季裡"); break; }
         const was = x.dates.includes(d);
         toggleSeasonDate(d); render();
@@ -1628,23 +1484,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         COURT_FIX[d] = n; saveSpecial(); delete S.draft.sp_ct_d; render(); toast(`記下了：${md(d)} 開 ${n} 面`); break;
       }
       case "sp-ct-del": { const d = b.dataset.date; delete COURT_FIX[d]; saveSpecial(); render(); toast(`記下了：${md(d)} 改回照人數決定`); break; }
-      case "sp-pre-save": {
-        const d = S.draft.sp_pre ?? VENUE_PREPAID_TO;
-        VENUE_PREPAID_TO = d || ""; saveSpecial(); delete S.draft.sp_pre; render(); toast(d ? `記下了：場地費已預付到 ${md(d)}` : "記下了：取消場地費預付"); break;
-      }
-      case "sz-del-ask": S.szDel = b.dataset.i === "" ? null : +b.dataset.i; render(); break;
-      case "sz-del": { const i = +b.dataset.i, x = SEASONS[i]; S.szDel = null; if(!x) break; SEASONS.splice(i, 1); setSeasons(SEASONS); saveSeasons(); render(); toast(`記下了：刪除「${x.name}」`); break; }
-      case "sz-add": {
-        const name = (document.getElementById("sz_name").value || "").trim(), from = document.getElementById("sz_from").value, to = document.getElementById("sz_to").value;
-        if(!name || !from || !to){ toast("名稱和日期都要填"); break; }
-        if(to < from){ toast("結束日要在開始日之後"); break; }
-        if(SEASONS.some(x => !(to < x.from || from > x.to))){ toast("日期和其他季重疊了"); break; }
-        const x = { name, from, to, dates: [] }; x.dates = seasonWeeks(x);
-        setSeasons([...SEASONS, x]); saveSeasons();
-        ["sz_name", "sz_from", "sz_to"].forEach(k => delete S.draft[k]);
-        render(); toast(`記下了：新增「${name}」${x.dates.length} 堂`);
-        break;
-      }
       case "fd-type": S.draft.fdType = b.dataset.v; render(); break;
       case "fund-add": {
         const date = document.getElementById("fd_date").value || today(), what = document.getElementById("fd_what").value.trim(), amount = Math.round(Number(document.getElementById("fd_amt").value));
@@ -1668,18 +1507,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         render(); break;
       }
       case "date-next": S.date = nextClassDate(schedule()); render(); break;
-      case "paydate": {
-        const dates = schedule().map(i => i.date);
-        const n = +b.dataset.n, i = dates.indexOf(S.date);
-        if(i >= 0 && dates[i+n]) S.date = dates[i+n];
-        else if(i < 0){ const nb = n > 0 ? dates.find(d => d > S.date) : [...dates].reverse().find(d => d < S.date); S.date = nb || stepWeek(S.date, n); }
-        else S.date = stepWeek(S.date, n);
-        if(S.date < S.settings.start) S.date = S.settings.start;
-        S.payOpen = S.payConfirm = null; render(); break;
-      }
-      case "paydate-next": S.date = nextClassDate(schedule()); S.payOpen = S.payConfirm = null; render(); break;
-      case "paydate-go": S.date = b.dataset.date; S.payOpen = S.payConfirm = null; render(); window.scrollTo(0,0); break;
-
       case "att": {
         const date = S.date, s = b.dataset.s;
         const cur = { ...((S.att[date] && S.att[date].records) || {}) };
@@ -1705,40 +1532,22 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         toast(v === "single" ? "其他人照上，費用由沒請假的人平分" : "改回整班停課，這週不收費");
         break;
       }
-      case "all-present": {
-        const date = S.date;
-        const cur = { ...((S.att[date] && S.att[date].records) || {}) };
-        active().forEach(m => { if(!cur[m.id]) cur[m.id] = "present"; });
-        const doc = { date, records: cur };
-        if(S.att[date] && S.att[date].mode && Object.values(cur).includes("leave")) doc.mode = S.att[date].mode;
-        S.att[date] = doc; render();
-        write("attendance/"+date, save("attendance", date, cloudDoc(doc)));
-        toast("全部標好出席了");
-        break;
-      }
-
-      case "pay-open": S.payOpen = id ? b.dataset.key + "|" + id : null; S.payConfirm = null; delete S.draft.payAmt; delete S.draft.payDate; delete S.draft.payMethod; render(); break;
-      case "pay-method": S.draft.payMethod = b.dataset.v; render(); break;
       case "pay-save": {
         const amt = Number(b.dataset.amt) || 0, date = today();
         const key = b.dataset.key;
         const recs = { ...((S.pay[key] && S.pay[key].records) || {}) };
         recs[id] = { amount: amt, date, method: "" };
         const doc = payDoc(key, recs);
-        S.pay[key] = doc; S.payOpen = null; render();
+        S.pay[key] = doc; render();
         write("payments/"+key, save("payments", key, doc));
         toast(`記下了：${nameOf(id)} ${payLabel(key)}的錢已經${treasurerOf() ? "給" + trName() : "收到"}`);
         break;
       }
-      case "pay-confirm": S.payConfirm = id ? b.dataset.key + "|" + id : null; render(); break;
-
-      case "coach-method": S.draft.coachMethod = b.dataset.v; render(); break;
-      case "venue-method": S.draft.venueMethod = b.dataset.v; render(); break;
       case "venue-save":
       case "venue-undo": {
         const d = b.dataset.date, key = payKey(d), fl = flowOf(d);
         const doc = { ...(S.pay[key] || {}), date: d, records: (S.pay[key] && S.pay[key].records) || {} };
-        if(act === "venue-save") doc.venuePaid = { amount: fl.venue, date: today(), method: S.draft.venueMethod || "LINE Pay" };
+        if(act === "venue-save") doc.venuePaid = { amount: fl.venue, date: today(), method: "LINE Pay" };
         else delete doc.venuePaid;
         S.pay[key] = doc; render();
         write("payments/"+key, save("payments", key, doc));
@@ -1749,7 +1558,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       case "spaid-undo": {
         const x = seasonOf(b.dataset.date); if(!x) break;
         const total = liveDates(x).length * S.settings.venueHours * S.settings.venueRate2;
-        if(act === "spaid-save") x.paid = { amount: total, date: today(), method: S.draft.venueMethod || "匯款" }; else delete x.paid;
+        if(act === "spaid-save") x.paid = { amount: total, date: today(), method: "匯款" }; else delete x.paid;
         setSeasons(SEASONS); saveSeasons(); render();
         toast(act === "spaid-save" ? `記下了：${trName()} 已匯「${x.name}」季租 ${money(total)} 給館方` : "季租付款紀錄取消了");
         break;
@@ -1758,7 +1567,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       case "coach-undo": {
         const d = b.dataset.date, key = payKey(d), fl = flowOf(d);
         const doc = { ...(S.pay[key] || {}), date: d, records: (S.pay[key] && S.pay[key].records) || {} };
-        if(act === "coach-save") doc.coachPaid = { amount: fl.coach, date: today(), method: S.draft.coachMethod || "LINE Pay" };
+        if(act === "coach-save") doc.coachPaid = { amount: fl.coach, date: today(), method: "LINE Pay" };
         else delete doc.coachPaid;
         S.pay[key] = doc; render();
         write("payments/"+key, save("payments", key, doc));
@@ -1770,14 +1579,13 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         const recs = { ...((S.pay[key] && S.pay[key].records) || {}) };
         delete recs[id];
         const doc = payDoc(key, recs);
-        S.pay[key] = doc; S.payConfirm = null; render();
+        S.pay[key] = doc; render();
         write("payments/"+key, save("payments", key, doc));
         toast(`${nameOf(id)} 改回還沒付`);
         break;
       }
       case "export-csv": exportCsv(); break;
       case "copy-class":
-      case "copy-owed":
       case "copy-season":
       case "copy-one": {
         let text;
@@ -1787,12 +1595,14 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
           const rec = payRecs(payKey(d));
           const unpaid = players().filter(m => ci.payers.includes(m.id) && !rec[m.id] && !selfSettled(m, d)).map(m => m.name);
           const leave = leaversOf(d), late = ci.late.map(nameOf), prac = ci.pr.map(nameOf), cf = ci.f;
-          text = `🏸【${S.settings.group}】${labelDate(d)} 課費\n` +
-            (leave.length || late.length || prac.length ? `${[leave.length ? `${leave.join("、")} 請假` : "", late.length ? `${late.join("、")} 臨時請假` : "", prac.length ? `${prac.join("、")} 只打球` : ""].filter(Boolean).join("，")}，上課 ${ci.n} 位。\n` : `上課 ${ci.n} 位。\n`) +
-            `場地 ${cf.two ? 2 : 1} 面 ${money(cf.venue)}，${ci.n + ci.k} 位平分，每人 ${money(ci.pv)}${late.length || prac.length ? "（臨時請假、只打球也要付）" : ""}。\n` +
-            (cf.coach ? `教練 ${money(cf.coach)}，上課的 ${ci.n} 位平分，每人 ${money(ci.pc)}。\n👉 上課每人 ${money(ci.pp)}${ci.k ? `，只付場地 ${money(ci.pv)}` : ""}` : `這堂教練請假，只收場地費。\n👉 每人 ${money(ci.pv)}`) +
-            (treasurerOf() ? `，轉帳請提前轉給 ${tr}${info}，付現金當天交給 ${tr}。\n` : "。\n") +
-            (unpaid.length ? `還沒付的：${unpaid.join("、")}，再麻煩大家囉，謝謝！` : `大家都已付，謝謝大家！`);
+          const who = [leave.length ? `${leave.join("、")}請假` : "", late.length ? `${late.join("、")}臨假` : "", prac.length ? `${prac.join("、")}只打球` : ""].filter(Boolean);
+          const venueOnly = [late.length ? "臨假" : "", prac.length ? "只打球" : ""].filter(Boolean).join("、");
+          text = `🏸【${S.settings.group}】${labelDate(d)}課費\n` +
+            `上課 ${ci.n} 位${who.length ? `（${who.join("，")}）` : ""}\n` +
+            `場地 ${cf.two ? 2 : 1} 面 ${money(cf.venue)} ÷ ${ci.n + ci.k} 位＝每人 ${money(ci.pv)}\n` +
+            (cf.coach ? `教練 ${money(cf.coach)} ÷ ${ci.n} 位＝每人 ${money(ci.pc)}\n👉 上課每人 ${money(ci.pp)}${venueOnly ? `；${venueOnly}只付場地 ${money(ci.pv)}` : ""}\n` : `這堂教練請假，只收場地費\n👉 每人 ${money(ci.pv)}\n`) +
+            (treasurerOf() ? `轉帳請提前轉給${tr}${info}，現金當天交。\n` : "") +
+            (unpaid.length ? `還沒付：${unpaid.join("、")}，麻煩大家囉，謝謝！` : `大家都付清了，謝謝！`);
         } else if(act === "copy-season"){
           text = seasonReport();
         } else if(act === "copy-one"){
@@ -1802,12 +1612,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
           text = `${m.name}你好 🏸\n${S.settings.group}${ds.length > 1 ? `這 ${ds.length} 堂` : "這堂"}的課費還沒收到：\n` +
             ds.map((dd, i) => `・${labelDate(dd)}　${money(amts[i])}`).join("\n") + "\n" +
             (ds.length > 1 ? `一共 ${money(tot)}，` : "") + (treasurerOf() ? `方便時再付給${tr}${info}就可以了，` : "") + `謝謝你！`;
-        } else {
-          const sch = schedule();
-          const lines = players().map(m => ({ m, ds: owedBy(m, sch) })).filter(x => x.ds.length)
-            .map(x => `・${x.m.name}：${x.ds.map(md).join("、")}，一共 ${money(x.ds.reduce((a, dd) => a + oweAmount(x.m, dd), 0))}`);
-          text = `🏸【${S.settings.group}】還沒繳的課費\n${lines.join("\n")}\n` +
-            (treasurerOf() ? `請付給 ${tr}${info}，` : "") + `再麻煩大家囉，謝謝！`;
         }
         try { await navigator.clipboard.writeText(text); toast("複製好了，可以貼到 LINE 囉"); }
         catch(_) {
@@ -1863,19 +1667,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         render();
         write("members/"+id, remove("members", id));
         toast(`已刪除 ${nm}`);
-        break;
-      }
-      case "settings-save": {
-        const next = { ...S.settings };
-        ["group","location","time","start","manager","treasurer","keeper","payInfo","trNick","keeperNick","bookerNick"].forEach(k => { next[k] = document.getElementById("set_"+k).value.trim(); });
-        NUMS.forEach(k => { const n = Number(document.getElementById("set_"+k).value); next[k] = n >= 0 ? n : DEF[k]; });
-        if(!next.start) next.start = DEF.start;
-        delete next.perTerm;
-        S.settings = next;
-        Object.keys(S.draft).filter(k => k.startsWith("set_")).forEach(k => delete S.draft[k]);
-        S.date = null; S.date = null; render();
-        write("settings/main", save("settings", "main", next));
-        toast("設定存好了，費用已重算");
         break;
       }
     }
@@ -1940,6 +1731,44 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   // 先用手機裡上次存的資料把畫面畫出來，不用等網路
   try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); if(c && c.d){ applyData(c.d); S.cacheAt = c.t; } } catch(_){}
   if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+
+  // 加到主畫面：手機用瀏覽器打開時提醒一次；點 × 之後 30 天內不再出現，從桌面圖示打開就不顯示
+  (function installTip(){
+    const el = document.getElementById("installTip"), KEY = "ylInstallTipOff", ua = navigator.userAgent;
+    // 從 LINE 跳到瀏覽器時帶的參數，打開後拿掉，網址比較乾淨
+    if(/[?&]openExternalBrowser=1/.test(location.search)){ const u = new URL(location.href); u.searchParams.delete("openExternalBrowser"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    const ios = /iPhone|iPad|iPod/.test(ua) || ipad, android = /Android/.test(ua);
+    let off = 0; try { off = +localStorage.getItem(KEY) || 0; } catch(_){}
+    if(!el || standalone || !(ios || android) || Date.now() - off < 30 * 864e5) return;
+    const line = /\bLine\//i.test(ua), inApp = line || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    const why = "之後點桌面圖示，就能直接看出缺勤和繳費，不用再到群組找網址。";
+    const shareIc = `<svg class="it-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="分享"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>`;
+    let deferred = null, closed = false;
+    const show = (body, btn = "") => { if(closed) return;
+      el.innerHTML = `<img src="icon-192.png" alt="" width="44" height="44"><div class="it-b"><b>把點名簿放到手機桌面</b><span>${body}</span>${btn}</div><button class="it-x" data-it="close" aria-label="關閉，不再提醒">×</button>`;
+      el.hidden = false; };
+    const hide = remember => { closed = true; el.hidden = true; if(remember) try { localStorage.setItem(KEY, String(Date.now())); } catch(_){} };
+    el.addEventListener("click", async e => {
+      const b = e.target.closest("[data-it]"); if(!b) return;
+      if(b.dataset.it === "close") hide(true);
+      else if(b.dataset.it === "install" && deferred){ deferred.prompt(); const r = await deferred.userChoice.catch(() => ({})); deferred = null; if(r.outcome === "accepted") hide(true); }
+    });
+    addEventListener("appinstalled", () => hide(true));
+    if(inApp){
+      // LINE 認得 openExternalBrowser=1，會改用手機的瀏覽器打開
+      const u = new URL(location.href); u.searchParams.set("openExternalBrowser", "1");
+      return show(line ? "在 LINE 裡沒辦法加到桌面，請先用手機的瀏覽器打開。" : "先點右上角的選單，選「用瀏覽器開啟」，再加到主畫面。",
+        line ? `<a class="btn small primary" href="${esc(u.href)}">用瀏覽器打開</a>` : "");
+    }
+    if(ios) return show(`點${/CriOS|FxiOS/.test(ua) ? "網址列旁" : "畫面下方"}的分享鈕 ${shareIc}，再選「加入主畫面」。${why}`);
+    // Android Chrome：可以直接跳出安裝視窗
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; show(why, `<button class="btn small primary" data-it="install">加到主畫面</button>`); });
+    // 其他 Android 瀏覽器不會跳安裝視窗，改顯示文字說明
+    setTimeout(() => { if(!deferred && el.hidden) show(`點瀏覽器右上角的「⋮」，選「加到主畫面」。${why}`); }, 2500);
+  })();
+
   async function start(){
     S.online = true;
     // 記得這台裝置登入過的管理密碼
