@@ -126,7 +126,6 @@ main{padding-block:18px 48px;display:grid;grid-template-columns:minmax(0,1fr);ga
 .rules .lv-top{margin:0;font-size:.97rem;line-height:1.6}
 .rules .lv-h{margin:6px 0 0;font-size:.9rem;font-weight:800;color:var(--warn)}
 .rules .lv-ul li{font-size:.9rem;line-height:1.6}
-.rules .lv-end{margin:2px 0 0;font-size:.9rem;line-height:1.6}
 .rules .lv-chip{margin:0;justify-self:start;padding:2px 10px;border-radius:999px;background:var(--surface);font-size:.85rem;font-weight:700;color:var(--warn)}
 .lv-t{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--surface);border-radius:10px;overflow:hidden}
 .lv-t th{font-size:.8rem;color:var(--muted);font-weight:700;padding:6px 10px;text-align:center}
@@ -676,7 +675,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return `<div class="rules">
     <b>請假及出席規則</b>
     <p class="lv-top">下個月需要請假的，請務必在<strong>每月 15 日前</strong>於 LINE 群組告知，方便${bk}統計人數及預訂場地。</p>
-    <p class="lv-chip">下次統計截止日：<i>${mdw(nx.d)}</i>${BOOKED_TO ? `<span>場地預訂至 ${md(BOOKED_TO)}</span>` : ""}</p>
+    <p class="lv-chip">統計截止 <i>${mdw(nx.d)}</i>${BOOKED_TO ? `<span>場地訂到 ${md(BOOKED_TO)}</span>` : ""}</p>
     <p class="lv-h">不同出席狀況的費用規則</p>
     <table class="lv-t"><thead><tr><th>出席狀況</th><th>場地費</th><th>教練費</th></tr></thead><tbody>
       <tr><td>事先請假<small>填「請假」</small></td><td>${n}</td><td>${n}</td></tr>
@@ -689,7 +688,6 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <li>當天上課人數若少於 4 人，會再討論是否停課。</li>
       <li>請假及繳費紀錄都會統一登記在<a href="${SHEET_URL}" target="_blank" rel="noopener">團練試算表</a>，網頁也會自動同步更新。</li>
     </ul>
-    <p class="lv-end">請大家記得在期限內完成請假登記，方便場地安排及費用計算，謝謝大家！</p>
     ${S.canWrite && sheetUnknown().length ? `<p class="muted"><b class="bad">試算表有對不到的名字：${esc(sheetUnknown().join("、"))}</b>（名字要和隊友名單一樣）</p>` : ""}
   </div>`; };
   const contractList = () => `<ul class="rule-list">
@@ -722,11 +720,11 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     const vOf = k => (k >= BIG_MIN ? v2 : v1);
     // 一、每人費用
     const table = sec("coin", "每人費用怎麼算？", `<ul>
-      <li><strong>場地費：</strong>${BIG_MIN - 1} 人（含）以下租 1 面（${money(v1)}）；${BIG_MIN} 人（含）以上租 2 面（${money(v2)}），由當週出席人員平均分攤。</li>
+      <li><strong>場地費：</strong>${BIG_MIN - 1} 人（含）以下租 1 面（${money(v1)}）；${BIG_MIN} 人（含）以上租 2 面（${money(v2)}），由當週下場的人和臨時請假的人平均分攤。</li>
       <li><strong>教練費：</strong>每堂 ${money(coach)}，由當天實際上課人員平均分攤。</li>
       <li><strong>繳費方式：</strong>場地費及教練費一起交給${tr}，轉帳請提前，現金則於當天繳交。</li>
     </ul>
-    ${ks.length ? `<table class="rb-t rb-fee"><thead><tr><th>上課人數</th><th>場地</th><th>每人應付</th></tr></thead><tbody>${ks.map(k => { const t = Math.ceil((vOf(k) + coach) / k), a = Math.ceil(vOf(k) / k), b = t - a; return `<tr><td>${k} 人</td><td>${k >= BIG_MIN ? 2 : 1} 面</td><td>${money(t)}<small>（場地${a}＋教練${b}）</small></td></tr>`; }).join("")}</tbody></table>
+    ${ks.length ? `<table class="rb-t rb-fee"><thead><tr><th>上課人數</th><th>場地</th><th>每人應付</th></tr></thead><tbody>${ks.map(k => { const t = Math.ceil((vOf(k) + coach) / k), a = Math.ceil(vOf(k) / k), b = t - a; return `<tr><td>${k} 人</td><td>${k >= BIG_MIN ? 2 : 1} 面</td><td>${money(t)}<small>（場地 ${a}＋教練 ${b}）</small></td></tr>`; }).join("")}</tbody></table>
     <p class="rb-p">每人費用以總額計算並調整為整數元，多出的零頭存入班費。</p>
     <p class="rb-p">人數越少，每個人分攤的費用就越高。如果確定無法出席，記得在每月 15 日前於群組告知喔！</p>` : ""}`);
     // 二、分工
@@ -1183,7 +1181,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     return `
       ${held || paused.length ? `<div class="summary">
         <div class="stat ok"><b>${held} 堂</b><span>已上課</span></div>
-        <div class="stat warn"><b>${paused.length} 週</b><span>停課</span></div>
+        <div class="stat warn"><b>${paused.length} 堂</b><span>停課</span></div>
         <div class="stat bad"><b>${owing} 人</b><span>有欠費</span></div>
       </div>` : ""}
       ${!held && !paused.length ? "" : `<div class="card"><h2>出席和欠費</h2>
