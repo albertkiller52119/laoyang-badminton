@@ -102,6 +102,7 @@ main{padding-block:18px 48px;display:grid;grid-template-columns:minmax(0,1fr);ga
 .it-a{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
 .it-a .btn{text-decoration:none}
 .it-a .link{padding-inline:2px;font-size:.9rem}
+.it-a .it-never{color:var(--muted);font-weight:600}
 .it-share{width:1.15em;height:1.15em;vertical-align:-.2em;color:var(--accent)}
 .it-x{background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;min-width:44px;min-height:44px;margin-top:-8px;flex:none}
 .notice{margin-top:14px;padding:12px 14px;border-radius:var(--radius);background:var(--warn-bg);color:var(--warn);font-weight:500}
@@ -1746,47 +1747,66 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); if(c && c.d){ applyData(c.d); S.cacheAt = c.t; } } catch(_){}
   if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
-  // 加到主畫面：手機用瀏覽器打開時提醒；已經放到桌面、或按過「已經放好了」／× 的手機不再提醒
+  // 加到主畫面：手機用瀏覽器打開時提醒。
+  //   「加到主畫面」→ Android Chrome 直接跳出安裝視窗；iPhone 只能照步驟手動加（蘋果不允許網頁直接安裝）
+  //   「下次再說」或 × → 3 天後再提醒；「不要再提醒」→ 不再出現；已經裝在桌面 → 自動不提醒
+  //   頁尾「加到手機桌面」→ 隨時再叫出來
   (async function installTip(){
-    const el = document.getElementById("installTip"), KEY = "ylInstallTipOff", ua = navigator.userAgent;
+    const el = document.getElementById("installTip"), KEY = "ylInstallTipOff", ua = navigator.userAgent, SNOOZE = 3 * 864e5;
     // 從 LINE 跳到瀏覽器時帶的參數，打開後拿掉，網址比較乾淨
     if(/[?&]openExternalBrowser=1/.test(location.search)){ const u = new URL(location.href); u.searchParams.delete("openExternalBrowser"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-    const remember = () => { try { localStorage.setItem(KEY, "installed"); } catch(_){} };
+    const save = v => { try { localStorage.setItem(KEY, String(v)); } catch(_){} };
     // 從桌面圖示打開過，就記下來(Android 的桌面 App 和 Chrome 共用這份紀錄)
-    if(standalone){ remember(); return; }
+    if(standalone){ save("installed"); return; }
     const ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
     const ios = /iPhone|iPad|iPod/.test(ua) || ipad, android = /Android/.test(ua);
-    let off = null; try { off = localStorage.getItem(KEY); } catch(_){}
-    if(!el || off || !(ios || android)) return;
-    // Android Chrome 可以直接問：這個網頁是不是已經裝在桌面
-    try { if(navigator.getInstalledRelatedApps && (await navigator.getInstalledRelatedApps()).length){ remember(); return; } } catch(_){}
+    if(!el || !(ios || android)) return;
+    S.installable = true;   // 頁尾顯示「加到手機桌面」
     const chrome = android && /Chrome\//.test(ua) && !/SamsungBrowser|EdgA|OPR|Firefox|MiuiBrowser|HuaweiBrowser|wv\)/.test(ua);
     const line = /\bLine\//i.test(ua), inApp = line || /FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
     const why = "之後點圖示就能看出缺勤和繳費，不用再翻群組。";
     const shareIc = `<svg class="it-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="分享"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>`;
-    let deferred = null, closed = false;
-    const show = (body, btn = "") => { if(closed) return;
-      el.innerHTML = `<img src="icon-192.png" alt="" width="44" height="44"><div class="it-b"><b>把點名簿放到手機桌面</b><span>${body}</span><div class="it-a">${btn}<button class="link" data-it="close">已經放好了</button></div></div><button class="it-x" data-it="close" aria-label="關閉，不再提醒">×</button>`;
+    let deferred = null;
+    const show = (body, btn = "") => {
+      el.innerHTML = `<img src="icon-192.png" alt="" width="44" height="44"><div class="it-b"><b>把點名簿放到手機桌面</b><span>${body}</span><div class="it-a">${btn}<button class="link" data-it="later">下次再說</button><button class="link it-never" data-it="never">不要再提醒</button></div></div><button class="it-x" data-it="later" aria-label="關閉，下次再提醒">×</button>`;
       el.hidden = false; };
-    const hide = keep => { closed = true; el.hidden = true; if(keep) remember(); };
+    const hide = v => { el.hidden = true; if(v) save(v); };
+    // 依手機和瀏覽器決定提醒內容
+    const content = () => {
+      if(inApp){
+        // LINE 認得 openExternalBrowser=1，會改用手機的瀏覽器打開
+        const u = new URL(location.href); u.searchParams.set("openExternalBrowser", "1");
+        return show(line ? "在 LINE 裡沒辦法加到桌面，請先用手機的瀏覽器打開。" : "先點右上角的選單，選「用瀏覽器開啟」，再加到主畫面。",
+          line ? `<a class="btn small primary" href="${esc(u.href)}">用瀏覽器打開</a>` : "");
+      }
+      if(ios) return show(`點${/CriOS|FxiOS/.test(ua) ? "網址列旁" : "畫面下方"}的分享鈕 ${shareIc}，再選「加入主畫面」。${why}`);
+      if(deferred) return show(why, `<button class="btn small primary" data-it="install">加到主畫面</button>`);
+      return show(`點瀏覽器右上角的「⋮」，選「加到主畫面」或「安裝應用程式」。${why}`);
+    };
     el.addEventListener("click", async e => {
       const b = e.target.closest("[data-it]"); if(!b) return;
-      if(b.dataset.it === "close") hide(true);
-      else if(b.dataset.it === "install" && deferred){ deferred.prompt(); const r = await deferred.userChoice.catch(() => ({})); deferred = null; if(r.outcome === "accepted") hide(true); }
+      if(b.dataset.it === "later") hide(Date.now());
+      else if(b.dataset.it === "never") hide("never");
+      else if(b.dataset.it === "install" && deferred){
+        deferred.prompt(); const r = await deferred.userChoice.catch(() => ({})); deferred = null;
+        if(r.outcome === "accepted") hide("installed"); else content();   // 安裝視窗按了取消：改顯示手動步驟
+      }
     });
-    addEventListener("appinstalled", () => hide(true));
-    if(inApp){
-      // LINE 認得 openExternalBrowser=1，會改用手機的瀏覽器打開
-      const u = new URL(location.href); u.searchParams.set("openExternalBrowser", "1");
-      return show(line ? "在 LINE 裡沒辦法加到桌面，請先用手機的瀏覽器打開。" : "先點右上角的選單，選「用瀏覽器開啟」，再加到主畫面。",
-        line ? `<a class="btn small primary" href="${esc(u.href)}">用瀏覽器打開</a>` : "");
-    }
-    if(ios) return show(`點${/CriOS|FxiOS/.test(ua) ? "網址列旁" : "畫面下方"}的分享鈕 ${shareIc}，再選「加入主畫面」。${why}`);
-    // Android Chrome：可以直接跳出安裝視窗
-    addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; show(why, `<button class="btn small primary" data-it="install">加到主畫面</button>`); });
-    // Chrome 沒跳安裝視窗＝已經裝過，就不提醒；其他 Android 瀏覽器不會跳，改顯示文字說明
-    if(!chrome) setTimeout(() => { if(!deferred && el.hidden) show(`點瀏覽器右上角的「⋮」，選「加到主畫面」。${why}`); }, 2500);
+    addEventListener("appinstalled", () => hide("installed"));
+    // 頁尾「加到手機桌面」：不管之前選了什麼，都再顯示一次
+    window.showInstallTip = () => { content(); el.scrollIntoView({ behavior: "smooth", block: "center" }); };
+    // 要不要自動提醒
+    let off = null; try { off = localStorage.getItem(KEY); } catch(_){}
+    const snoozed = !!off && /^\d+$/.test(off) && Date.now() - Number(off) < SNOOZE;
+    const auto = !(off === "installed" || off === "never" || snoozed);
+    // Android Chrome：能直接安裝時才跳提醒（沒跳＝已經裝過或 Chrome 暫時不給裝）
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if(auto || !el.hidden) content(); });
+    // Android Chrome 可以直接問：這個網頁是不是已經裝在桌面
+    try { if(navigator.getInstalledRelatedApps && (await navigator.getInstalledRelatedApps()).length){ save("installed"); S.installable = false; el.hidden = true; if(typeof renderAdminBar === "function") renderAdminBar(); return; } } catch(_){}
+    if(!auto) return;
+    if(inApp || ios) return content();
+    if(!chrome) setTimeout(() => { if(el.hidden) content(); }, 2500);
   })();
 
   async function start(){
@@ -1834,9 +1854,10 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       adminBar.hidden = true; adminBar.innerHTML = "";
     }
     const mg = active().find(m => m.id === S.settings.manager), foot = document.getElementById("foot");
-    if(foot) foot.innerHTML = S.canWrite || S.loginOpen ? "" : `<span>資料有問題請找${mg ? ` <b>${esc(mg.name.length >= 3 ? mg.name.slice(1) : mg.name)}</b>` : "管理員"}</span><button class="link" id="loginBtn">管理員登入</button>`;
+    if(foot) foot.innerHTML = S.canWrite || S.loginOpen ? "" : `<span>資料有問題請找${mg ? ` <b>${esc(mg.name.length >= 3 ? mg.name.slice(1) : mg.name)}</b>` : "管理員"}</span>${S.installable ? `<button class="link" id="installBtn">加到手機桌面</button>` : ""}<button class="link" id="loginBtn">管理員登入</button>`;
   }
   document.getElementById("foot").addEventListener("click", e => {
+    if(e.target.id === "installBtn" && window.showInstallTip) window.showInstallTip();
     if(e.target.id === "loginBtn"){ S.loginOpen = true; renderAdminBar(); adminBar.scrollIntoView({ block: "center" }); }
   });
   adminBar.addEventListener("click", e => {
