@@ -681,7 +681,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
       <tr><td>事先請假<small>填「請假」</small></td><td>${n}</td><td>${n}</td></tr>
       <tr><td>臨時請假<small>填「臨假」</small></td><td>${y}</td><td>${n}</td></tr>
       <tr><td>只打球、不上課<small>填「不訓」</small></td><td>${y}</td><td>${n}</td></tr>
-      <tr><td>未請假且未出席</td><td>${y}</td><td>${y}</td></tr>
+      <tr><td>沒請假就缺席</td><td>${y}</td><td>${y}</td></tr>
     </tbody></table>
     <p class="lv-h">特別提醒</p>
     <ul class="lv-ul">
@@ -1005,7 +1005,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     if(ci.st === "paused") return box("off", msg(`停課：${esc(lv.join("、"))} 請假，這週不上課、不收費`), modeSwitch("paused"));
     const dl = leaveDeadline(d);
     const foot = [
-      d >= t ? t > dl ? `已過 ${md(dl)} 截止，現在請假算臨假` : `${mdw(dl)} 前可請假` : "",
+      d >= t ? t > dl ? `已過 ${md(dl)} 截止，現在請假算臨時請假` : `${mdw(dl)} 前可請假` : "",
       d >= t && BOOKED_TO && d > BOOKED_TO ? "場地還沒訂" : "",
       f.coachOff ? coachOffText(d) : ""].filter(Boolean).join("・");
     const rec = (S.att[d] && S.att[d].records) || {}, on = active().filter(m => ci.ids.includes(m.id));
