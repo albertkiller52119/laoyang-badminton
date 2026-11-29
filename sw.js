@@ -1,5 +1,5 @@
 // 收訊差也能打開：先上網拿最新版，連不上才用手機裡存的那份
-const CACHE = "yl-v2";   // 換了圖示，換新名字讓手機重新存
+const CACHE = "yl-v3";   // 換了圖示就改名字，讓手機重新存
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./manifest.json", "./icon-180.png", "./icon-192.png"])).catch(() => {}));

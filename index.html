@@ -1018,7 +1018,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         <div><span>${ic("coin")}每人</span><b>${money(ci.pp).replace("NT$", '<i class="cur">NT$</i>')}</b><small>${ci.pc ? `<i>場地 ${ci.pv}</i><i>教練 ${ci.pc}</i>` : "只收場地費"}</small></div>
         <div><span>${ic("court")}場地</span><b>${f.two ? 2 : 1} 面</b><small>${f.two !== f.ruleTwo ? (f.two ? "多租 1 面・" : "只租到 1 面・") : ""}${ci.k ? `${ci.n + ci.k} 人分攤` : `${S.settings.venueHours} 小時`}</small></div>
       </div>
-      ${fewLine}${pracLine}${who}
+      ${fewLine}${where === "checkin" && S.canWrite && d <= t ? "" : pracLine}${who}
       <div class="nx-f">${ic("clock")}<span>${foot}</span></div>`, (ci.st === "single" ? modeSwitch("single") : "") + szCancel);
   }
 
@@ -1043,7 +1043,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         const s = rec[m.id];
         return `<li class="row">
           <div class="who"><b>${esc(m.name)}</b>${tagHtml(m)}</div>
-          ${s === "practice" || s === "late" ? `<span class="pill" title="試算表登記${ST[s]}">${s === "late" ? "臨時請假・付場地費" : "只打球・不上課"}</span>` : `<div class="seg" style="--n:3" role="group" aria-label="${esc(m.name)} 的出席狀態">
+          ${s === "practice" || s === "late" ? `<span class="pill" title="試算表登記${ST[s]}">${s === "late" ? "臨時請假・只付場地" : "只打球・只付場地"}</span>` : `<div class="seg" style="--n:3" role="group" aria-label="${esc(m.name)} 的出席狀態">
             ${["present","leave","absent"].map(k => `<button data-act="att" data-id="${m.id}" data-s="${k}" aria-pressed="${s===k}"${sheetDay(S.date) && (k === "leave" || s === "leave") ? " disabled" : dis()}>${ST[k]}</button>`).join("")}
           </div>`}</li>`;
       }).join("") + `</ul>
@@ -1256,7 +1256,7 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
         <label class="field"><span>項目</span><input id="fd_what" placeholder="${type === "in" ? "例如：隊友贊助" : "例如：買羽球一打"}" value="${v("fd_what", "")}"></label>
         <label class="field"><span>金額</span><input id="fd_amt" type="number" inputmode="numeric" min="0" value="${v("fd_amt", "")}"></label>
       </div>
-      <div class="actions"><button class="btn" data-act="fund-add">記下這一筆</button></div>` : ""}
+      <div class="actions"><button class="btn" data-act="fund-add">記下來</button></div>` : ""}
       <p class="muted">買球、雜支等收支記在這裡。</p>
     </div>`;
   }
@@ -1344,12 +1344,12 @@ body.has-save #toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
     function ledgerInner(){ return `
       <div class="tablewrap"><table class="ledger">
         <thead><tr><th>日期</th><th class="num c-class" data-cat="class">隊友繳費</th><th class="num c-venue" data-cat="venue">付館方</th><th class="num c-coach" data-cat="coach">付${cn}</th></tr></thead>
-        <tbody>${rows.map(r => `<tr><td><b>${md(r.d)}</b><small>${r.n} 人${r.k ? `＋只付場地 ${r.k}` : ""}</small></td>${`<td class="num ${r.left ? "bad" : "ok"}">${r.left ? num(r.got) : "✓ " + num(r.got)}<small>${r.left ? `差 ${r.left} 人` : "全部已付"}</small></td>`}${r.season ? `<td class="num ${r.venueDone ? "ok" : "bad"}">${r.venueDone ? "✓ " : ""}${num(r.venue)}<small>${prepaid(r.d) ? "季租・已先付" : r.venueDone ? "季租已付" : "季租還沒付"}</small></td>` : ok(r.venueDone, num(r.venue))}${r.coach ? ok(r.coachDone, num(r.coach)) : `<td class="num muted">—<small>教練請假</small></td>`}</tr>`).join("")}</tbody>
+        <tbody>${rows.map(r => `<tr><td><b>${md(r.d)}</b><small>${r.n} 人${r.k ? `＋只付場地 ${r.k}` : ""}</small></td>${`<td class="num ${r.left ? "bad" : "ok"}">${r.left ? num(r.got) : "✓ " + num(r.got)}<small>${r.left ? `${r.left} 人沒付` : "全部已付"}</small></td>`}${r.season ? `<td class="num ${r.venueDone ? "ok" : "bad"}">${r.venueDone ? "✓ " : ""}${num(r.venue)}<small>${prepaid(r.d) ? "季租・已先付" : r.venueDone ? "季租已付" : "季租還沒付"}</small></td>` : ok(r.venueDone, num(r.venue))}${r.coach ? ok(r.coachDone, num(r.coach)) : `<td class="num muted">—<small>教練請假</small></td>`}</tr>`).join("")}</tbody>
       </table></div>
       <table class="calc">
-        <tr><td>隊友應付給${tr}</td><td></td><td>${money(sum("due"))}</td></tr>
-        <tr><td>已經收到</td><td></td><td>${money(sum("got"))}</td></tr>
-        <tr><td>還沒收到</td><td></td><td>${money(sum("due") - sum("got"))}</td></tr>
+        <tr><td>應收</td><td></td><td>${money(sum("due"))}</td></tr>
+        <tr><td>已收</td><td></td><td>${money(sum("got"))}</td></tr>
+        <tr><td>還沒收</td><td></td><td>${money(sum("due") - sum("got"))}</td></tr>
         <tr class="total"><td>班費<small>已結清 ${settled.length} 堂的零頭</small></td><td></td><td>${money(settled.reduce((a, r) => a + r.extra, 0))}</td></tr>
       </table>
       <p class="muted">✓ 已付，紅字還沒付；館方和${cn}都由${tr}付。一堂收付都完成，零頭才算進班費。</p>
